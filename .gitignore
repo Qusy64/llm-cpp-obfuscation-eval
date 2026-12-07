@@ -1,0 +1,17 @@
+__pycache__/
+runtime/
+upstream/
+
+# Credentials and local logs
+.env
+.env.*
+*.key
+*.pem
+*.log
+
+# Local source evidence, grading files and working notes
+/results/*
+!/results/final.md
+/HANDOFF.md
+/REPORT.md
+/Evaluation of Large Language Models on Code Obfuscation.pdf

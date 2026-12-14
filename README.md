@@ -5,6 +5,7 @@
 ## Bắt đầu
 
 - [Giao thức tái hiện](docs/REPRODUCTION.md) ghi những điểm đã đối chiếu với bài báo, cách kiểm tra prompt và khác biệt của API thay thế.
+- [Kỹ thuật làm rối mã C++](docs/OBFUSCATION.md) giải thích 18 nhóm O1–O18 bằng ví dụ ngắn, có mục lục và liên kết đến mã nguồn tác giả.
 - [Trình chạy Windows](windows_reproduction.py) dùng loader gốc và workbook để kiểm tra ngoại tuyến, chạy pilot hoặc chạy đầy đủ hai nhánh. [Thiết lập dữ liệu và lệnh chạy](docs/REPRODUCTION.md#chạy-trên-windows)
 - [Dataset mở rộng CWE](dataset_extension/README.md) có 7 chương trình gốc, 91 biến thể và 7 bản đối chứng đã sửa.
 

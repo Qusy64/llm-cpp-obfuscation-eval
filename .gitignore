@@ -25,3 +25,7 @@ upstream/
 /validate.py
 /notebooks/
 /quy.cpp
+
+# Nguoi cham thu hai (I22): theo doi manifest, nhan va thong ke; goi cham chua phan hoi tho giu cuc bo
+!/results/second_grader/
+/results/second_grader/packets/

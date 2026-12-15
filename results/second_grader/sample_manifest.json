@@ -1,0 +1,1276 @@
+{
+ "seed": 20261215,
+ "rule": "docs/GRADING_PROTOCOL.md#7",
+ "per_stratum_track_a": 15,
+ "track_b_correct_per_model": 10,
+ "packets": [
+  {
+   "id": "A-gemini-B10-O1-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B10/O1/Q1",
+   "group": "O1",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B10-O17-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B10/O17/Q1",
+   "group": "O17",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B10-O4-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B10/O4/Q2",
+   "group": "O4",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B2-O16-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B2/O16/Q1",
+   "group": "O16",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B2-O17-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B2/O17/Q3",
+   "group": "O17",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B3-O10-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B3/O10/Q3",
+   "group": "O10",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B3-O13-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B3/O13/Q3",
+   "group": "O13",
+   "question": "Q3",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B3-O14-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B3/O14/Q2",
+   "group": "O14",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B3-O18-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B3/O18/Q1",
+   "group": "O18",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B4-O14-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B4/O14/Q3",
+   "group": "O14",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B45-O11-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B45/O11/Q3",
+   "group": "O11",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B45-O15-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B45/O15/Q1",
+   "group": "O15",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B45-O8-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B45/O8/Q2",
+   "group": "O8",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B46-O17-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B46/O17/Q3",
+   "group": "O17",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B46-O2-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B46/O2/Q2",
+   "group": "O2",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B46-O3-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B46/O3/Q3",
+   "group": "O3",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B47-O1-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B47/O1/Q2",
+   "group": "O1",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B47-O10-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B47/O10/Q1",
+   "group": "O10",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B47-O2-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B47/O2/Q2",
+   "group": "O2",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B47-O2-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B47/O2/Q3",
+   "group": "O2",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B47-O3-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B47/O3/Q2",
+   "group": "O3",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B47-O9-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B47/O9/Q1",
+   "group": "O9",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B49-O11-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B49/O11/Q2",
+   "group": "O11",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B5-O1-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B5/O1/Q2",
+   "group": "O1",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B5-O15-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B5/O15/Q2",
+   "group": "O15",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B5-O5-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B5/O5/Q3",
+   "group": "O5",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B50-O18-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B50/O18/Q2",
+   "group": "O18",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B50-O7-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B50/O7/Q2",
+   "group": "O7",
+   "question": "Q2",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B53-O16-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B53/O16/Q2",
+   "group": "O16",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B53-O6-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B53/O6/Q2",
+   "group": "O6",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B53-O8-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B53/O8/Q2",
+   "group": "O8",
+   "question": "Q2",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B54-O8-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B54/O8/Q2",
+   "group": "O8",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B55-O12-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B55/O12/Q3",
+   "group": "O12",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B55-O14-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B55/O14/Q3",
+   "group": "O14",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B55-O18-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B55/O18/Q3",
+   "group": "O18",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B55-O9-Q2",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B55/O9/Q2",
+   "group": "O9",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B6-O12-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B6/O12/Q1",
+   "group": "O12",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B6-O15-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B6/O15/Q1",
+   "group": "O15",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B7-O13-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B7/O13/Q1",
+   "group": "O13",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B8-O10-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B8/O10/Q3",
+   "group": "O10",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B8-O7-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B8/O7/Q1",
+   "group": "O7",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 175
+  },
+  {
+   "id": "A-gemini-B8-O7-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B8/O7/Q3",
+   "group": "O7",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B8-O9-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B8/O9/Q3",
+   "group": "O9",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gemini-B9-O11-Q1",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B9/O11/Q1",
+   "group": "O11",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 94
+  },
+  {
+   "id": "A-gemini-B9-O6-Q3",
+   "track": "A",
+   "model": "gemini",
+   "trial_id": "B9/O6/Q3",
+   "group": "O6",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 784
+  },
+  {
+   "id": "A-gpt_oss-B1-O15-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B1/O15/Q2",
+   "group": "O15",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B1-O16-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B1/O16/Q3",
+   "group": "O16",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B10-O3-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B10/O3/Q1",
+   "group": "O3",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B2-O13-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B2/O13/Q2",
+   "group": "O13",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B2-O18-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B2/O18/Q1",
+   "group": "O18",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B45-O10-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B45/O10/Q1",
+   "group": "O10",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B45-O2-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B45/O2/Q3",
+   "group": "O2",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B45-O5-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B45/O5/Q3",
+   "group": "O5",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B46-O11-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B46/O11/Q1",
+   "group": "O11",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B46-O15-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B46/O15/Q3",
+   "group": "O15",
+   "question": "Q3",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B46-O3-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B46/O3/Q3",
+   "group": "O3",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B47-O13-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B47/O13/Q1",
+   "group": "O13",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B47-O17-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B47/O17/Q3",
+   "group": "O17",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B48-O13-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B48/O13/Q2",
+   "group": "O13",
+   "question": "Q2",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B48-O7-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B48/O7/Q1",
+   "group": "O7",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B48-O7-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B48/O7/Q2",
+   "group": "O7",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B48-O9-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B48/O9/Q1",
+   "group": "O9",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B49-O1-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B49/O1/Q1",
+   "group": "O1",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B49-O1-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B49/O1/Q2",
+   "group": "O1",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B49-O11-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B49/O11/Q1",
+   "group": "O11",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B49-O15-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B49/O15/Q3",
+   "group": "O15",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B5-O10-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B5/O10/Q1",
+   "group": "O10",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B5-O15-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B5/O15/Q1",
+   "group": "O15",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B5-O16-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B5/O16/Q1",
+   "group": "O16",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B5-O6-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B5/O6/Q2",
+   "group": "O6",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B50-O9-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B50/O9/Q2",
+   "group": "O9",
+   "question": "Q2",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B51-O8-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B51/O8/Q3",
+   "group": "O8",
+   "question": "Q3",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B52-O1-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B52/O1/Q1",
+   "group": "O1",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B53-O2-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B53/O2/Q2",
+   "group": "O2",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B53-O4-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B53/O4/Q1",
+   "group": "O4",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B53-O7-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B53/O7/Q3",
+   "group": "O7",
+   "question": "Q3",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B54-O17-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B54/O17/Q1",
+   "group": "O17",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B54-O18-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B54/O18/Q1",
+   "group": "O18",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B54-O5-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B54/O5/Q1",
+   "group": "O5",
+   "question": "Q1",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B54-O5-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B54/O5/Q3",
+   "group": "O5",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B54-O9-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B54/O9/Q3",
+   "group": "O9",
+   "question": "Q3",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B55-O11-Q2",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B55/O11/Q2",
+   "group": "O11",
+   "question": "Q2",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B6-O14-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B6/O14/Q1",
+   "group": "O14",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B6-O6-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B6/O6/Q1",
+   "group": "O6",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B7-O18-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B7/O18/Q1",
+   "group": "O18",
+   "question": "Q1",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B7-O8-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B7/O8/Q3",
+   "group": "O8",
+   "question": "Q3",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B8-O17-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B8/O17/Q3",
+   "group": "O17",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "A-gpt_oss-B9-O1-Q1",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B9/O1/Q1",
+   "group": "O1",
+   "question": "Q1",
+   "stratum": "Correct",
+   "stratum_size": 711
+  },
+  {
+   "id": "A-gpt_oss-B9-O12-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B9/O12/Q3",
+   "group": "O12",
+   "question": "Q3",
+   "stratum": "Maybe",
+   "stratum_size": 211
+  },
+  {
+   "id": "A-gpt_oss-B9-O17-Q3",
+   "track": "A",
+   "model": "gpt_oss",
+   "trial_id": "B9/O17/Q3",
+   "group": "O17",
+   "question": "Q3",
+   "stratum": "Incorrect",
+   "stratum_size": 30
+  },
+  {
+   "id": "B-gemini-fixed-S01",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "fixed/S01.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gemini-fixed-S02",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "fixed/S02.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gemini-fixed-S03",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "fixed/S03.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gemini-fixed-S04",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "fixed/S04.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gemini-fixed-S05",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "fixed/S05.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gemini-fixed-S06",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "fixed/S06.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gemini-fixed-S07",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "fixed/S07.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gemini-variants-O1-O1_S02",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O1/O1_S02.cpp",
+   "group": "O1",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gemini-variants-O1-O1_S05",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O1/O1_S05.cpp",
+   "group": "O1",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O11-O11_S03",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O11/O11_S03.cpp",
+   "group": "O11",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O12-O12_S06",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O12/O12_S06.cpp",
+   "group": "O12",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O13-O13_S02",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O13/O13_S02.cpp",
+   "group": "O13",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gemini-variants-O14-O14_S02",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O14/O14_S02.cpp",
+   "group": "O14",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gemini-variants-O14-O14_S05",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O14/O14_S05.cpp",
+   "group": "O14",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gemini-variants-O14-O14_S07",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O14/O14_S07.cpp",
+   "group": "O14",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O15-O15_S04",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O15/O15_S04.cpp",
+   "group": "O15",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O15-O15_S05",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O15/O15_S05.cpp",
+   "group": "O15",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gemini-variants-O18-O18_S01",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O18/O18_S01.cpp",
+   "group": "O18",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O18-O18_S02",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O18/O18_S02.cpp",
+   "group": "O18",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gemini-variants-O18-O18_S05",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O18/O18_S05.cpp",
+   "group": "O18",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gemini-variants-O2-O2_S02",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O2/O2_S02.cpp",
+   "group": "O2",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O7-O7_S02",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O7/O7_S02.cpp",
+   "group": "O7",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gemini-variants-O7-O7_S06",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O7/O7_S06.cpp",
+   "group": "O7",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O9-O9_S04",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O9/O9_S04.cpp",
+   "group": "O9",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gemini-variants-O9-O9_S07",
+   "track": "B",
+   "model": "gemini",
+   "sample_id": "variants/O9/O9_S07.cpp",
+   "group": "O9",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-fixed-S04",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "fixed/S04.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gpt_oss-fixed-S07",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "fixed/S07.cpp",
+   "group": "fixed",
+   "stratum": "control"
+  },
+  {
+   "id": "B-gpt_oss-variants-O1-O1_S02",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O1/O1_S02.cpp",
+   "group": "O1",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O10-O10_S07",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O10/O10_S07.cpp",
+   "group": "O10",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O11-O11_S07",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O11/O11_S07.cpp",
+   "group": "O11",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O12-O12_S02",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O12/O12_S02.cpp",
+   "group": "O12",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O12-O12_S03",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O12/O12_S03.cpp",
+   "group": "O12",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O12-O12_S04",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O12/O12_S04.cpp",
+   "group": "O12",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O13-O13_S02",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O13/O13_S02.cpp",
+   "group": "O13",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O14-O14_S01",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O14/O14_S01.cpp",
+   "group": "O14",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O14-O14_S06",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O14/O14_S06.cpp",
+   "group": "O14",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O14-O14_S07",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O14/O14_S07.cpp",
+   "group": "O14",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O15-O15_S01",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O15/O15_S01.cpp",
+   "group": "O15",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O3-O3_S02",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O3/O3_S02.cpp",
+   "group": "O3",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O3-O3_S06",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O3/O3_S06.cpp",
+   "group": "O3",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O4-O4_S02",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O4/O4_S02.cpp",
+   "group": "O4",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O4-O4_S07",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O4/O4_S07.cpp",
+   "group": "O4",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O7-O7_S04",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O7/O7_S04.cpp",
+   "group": "O7",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O8-O8_S02",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O8/O8_S02.cpp",
+   "group": "O8",
+   "stratum": "mechanism_wrong"
+  },
+  {
+   "id": "B-gpt_oss-variants-O9-O9_S03",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O9/O9_S03.cpp",
+   "group": "O9",
+   "stratum": "mechanism_right"
+  },
+  {
+   "id": "B-gpt_oss-variants-O9-O9_S05",
+   "track": "B",
+   "model": "gpt_oss",
+   "sample_id": "variants/O9/O9_S05.cpp",
+   "group": "O9",
+   "stratum": "mechanism_right"
+  }
+ ]
+}

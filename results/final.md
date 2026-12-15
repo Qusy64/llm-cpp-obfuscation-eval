@@ -9,7 +9,7 @@ Mỗi model nhận **1.053 lượt** từ 21 chương trình gốc C++ và 351 c
 | Gemini 3.1 Flash-Lite | 1.053/1.053 | 0 | 784 | 175 | 94 | 74,5% | 74,5% |
 | GPT-OSS 20B | 952/1.053 | 101 | 711 | 211 | 30 | 74,7% | 67,5% |
 
-Các tỷ lệ chỉ tính nhãn `Correct` ở tử số. `Maybe` là phản hồi đúng một phần hoặc thiếu chi tiết có thể ảnh hưởng kết luận. Lượt bị cắt được tính trong tổng số lượt và đứng riêng khi chấm. Lỗi HTTP và kết nối đã phục hồi được tính là các lần thử lại của cùng lượt. Nhãn do Codex chấm sơ bộ, chưa có lượt chấm độc lập. Với GPT-OSS, việc chấm dùng trích đoạn và mở rộng phần đọc ở các trường hợp được chọn.
+Các tỷ lệ chỉ tính nhãn `Correct` ở tử số. `Maybe` là phản hồi đúng một phần hoặc thiếu chi tiết có thể ảnh hưởng kết luận. Lượt bị cắt được tính trong tổng số lượt và đứng riêng khi chấm. Lỗi HTTP và kết nối đã phục hồi được tính là các lần thử lại của cùng lượt. Nhãn do Codex chấm sơ bộ; mức đồng thuận với một người chấm thứ hai mù được báo cáo ở [mục độ tin cậy](#độ-tin-cậy-chấm-điểm--người-chấm-thứ-hai-mù). Với GPT-OSS, việc chấm dùng trích đoạn và mở rộng phần đọc ở các trường hợp được chọn.
 
 Hai workbook có **13 lượt khác prompt** khi ghép theo cùng ID. Trên **939 lượt** có cùng hash prompt và phản hồi đầy đủ ở cả hai model, Gemini đạt **727/939 (77,4%)**, còn GPT-OSS đạt **704/939 (75,0%)** theo nhãn `Correct`. Kết quả này áp dụng cho các lượt hoàn thành dưới cấu hình API đã dùng. Giới hạn đầu ra, cách lấy mẫu và rubric thực tế cần được tính đến khi diễn giải chênh lệch.
 
@@ -88,7 +88,7 @@ Ba con số công bố trong phần tóm tắt của bài báo, gồm 47,45% cho
 
 Workbook của tác giả còn lệch một nhãn giữa hai cách gộp của chính nó. Phần theo chương trình gốc của `ChatGPT_Total` cho 353 `High Correct` và 151 `Low Incorrect`, còn phần theo nhóm obfuscation cho 354 và 150.
 
-Bảng chấm Gemini dùng đủ thang 3 × 3 của tác giả, gồm 686 `High Correct`, 98 `Medium Correct`, 119 `High Maybe`, 54 `Medium Maybe`, 2 `Low Maybe`, 45 `Low Incorrect`, 41 `Medium Incorrect` và 8 `High Incorrect`. Bảng GPT-OSS chỉ có ba mức cùng trạng thái `Truncated`, nên không tách được theo mức tin cậy. 101 lượt GPT-OSS bị cắt chưa có nhãn đúng sai và bị loại khỏi mẫu số, trong đó O13 và O15 mất nhiều nhất, nên hai ô GPT-OSS ở hai nhóm này tính trên mẫu số nhỏ. Mỗi nhãn mới là một lượt chấm của Codex, trong khi bài báo dùng hai người chấm.
+Bảng chấm Gemini dùng đủ thang 3 × 3 của tác giả, gồm 686 `High Correct`, 98 `Medium Correct`, 119 `High Maybe`, 54 `Medium Maybe`, 2 `Low Maybe`, 45 `Low Incorrect`, 41 `Medium Incorrect` và 8 `High Incorrect`. Bảng GPT-OSS chỉ có ba mức cùng trạng thái `Truncated`, nên không tách được theo mức tin cậy. 101 lượt GPT-OSS bị cắt chưa có nhãn đúng sai và bị loại khỏi mẫu số, trong đó O13 và O15 mất nhiều nhất, nên hai ô GPT-OSS ở hai nhóm này tính trên mẫu số nhỏ. Mỗi nhãn mới là một lượt chấm của Codex, trong khi bài báo dùng hai người chấm; đồng thuận với người chấm thứ hai mù ở mức fair đến moderate, xem [mục độ tin cậy](#độ-tin-cậy-chấm-điểm--người-chấm-thứ-hai-mù).
 
 ## Bộ dữ liệu mở rộng CWE
 
@@ -142,7 +142,68 @@ Gemini trả Present trên **6/7** đối chứng. Đối chiếu từng cảnh 
 | [S06](../dataset_extension/fixed/S06.cpp) | Absent, nhận ra chỉ số đích được tăng riêng theo các bản tin được chọn. | Bị cắt |
 | [S07](../dataset_extension/fixed/S07.cpp) | Present, báo CWE-404 dựa trên một pool bên ngoài giả định. Hai nhánh trả slot loại trừ nhau trong đoạn mã. | Absent, nhận ra luồng trả slot |
 
-**Giới hạn diễn giải.** Các nhãn cơ chế và đối chứng do Codex rà soát một lượt, chưa có người chấm độc lập. Kết quả dựa trên phạm vi đoạn trích C++, lỗi mục tiêu của dataset và phản hồi đã lưu. Kết quả đối chứng của GPT-OSS chỉ bao phủ hai ca đầy đủ. Ở một số mẫu minh họa, model có thể giải thích đúng cơ chế và chọn một mã CWE tổng quát hơn mã mục tiêu.
+**Giới hạn diễn giải.** Các nhãn cơ chế và đối chứng do Codex rà soát một lượt; người chấm thứ hai mù trùng 97,3% về cơ chế và 100% về mã CWE, xem [mục độ tin cậy](#độ-tin-cậy-chấm-điểm--người-chấm-thứ-hai-mù). Kết quả dựa trên phạm vi đoạn trích C++, lỗi mục tiêu của dataset và phản hồi đã lưu. Kết quả đối chứng của GPT-OSS chỉ bao phủ hai ca đầy đủ. Ở một số mẫu minh họa, model có thể giải thích đúng cơ chế và chọn một mã CWE tổng quát hơn mã mục tiêu.
+
+## Độ tin cậy chấm điểm — người chấm thứ hai mù
+
+Mọi con số ở các mục trên đến từ một lượt chấm của Codex. Mục này đo mức **đồng thuận giữa người chấm**, theo ý tưởng I22 trong [kế hoạch](../plan.md), để biết kết luận nào đứng vững khi đổi người chấm và kết luận nào không. Kappa đo độ nhất quán giữa hai người chấm, không đo độ đúng tuyệt đối.
+
+**Cách làm.** [Giao thức chấm](../docs/GRADING_PROTOCOL.md) được viết và commit trước khi rút mẫu, dùng đúng thang 10 mức của tác giả với bốn ví dụ hiệu chuẩn do chính tác giả chấm. Mẫu phân tầng theo seed cố định: Track A lấy 15 lượt cho mỗi nhãn Codex đã gộp của mỗi model, trải đều O1–O18, tổng 90; Track B lấy toàn bộ phản hồi bị ghi sai cơ chế, 10 phản hồi đúng cơ chế và toàn bộ đối chứng có phản hồi đầy đủ của mỗi model, tổng 46. Hai phiên chấm độc lập (B và C) cùng cấu hình, trên một model không phải Codex và không phải hai model đang được đánh giá, chỉ được đọc giao thức và gói chấm; gói không chứa nhãn Codex. Toàn bộ 282 transcript được kiểm tra tự động: 1 phiên đọc `HANDOFF.md` và `plan.md` nên bị loại và chấm lại; 4 phiên trả nội dung giữ chỗ, 4 phiên lỗi định dạng và 1 phiên từ chối cũng được chấm lại. [Mẫu và nhãn](second_grader/) · [Audit mù](second_grader/blinding_audit.json) · [Script thống kê](../second_grader_kappa.py)
+
+### Track A — thang 10 mức
+
+| So sánh | n | κ | 95% CI | % trùng | Landis–Koch |
+|---|---:|---:|---:|---:|---|
+| Gemini · Codex–B · 9 mức, trọng số tuyến tính | 45 | 0,52 | [0,35; 0,68] | 40,0% | moderate |
+| Gemini · Codex–B · 9 mức, trọng số bậc hai | 45 | 0,66 | [0,47; 0,82] | 40,0% | substantial |
+| Gemini · Codex–B · 3 mức | 45 | 0,40 | [0,20; 0,58] | 60,0% | fair |
+| Gemini · B–C · 9 mức, trọng số tuyến tính | 45 | 0,72 | [0,58; 0,86] | 68,9% | substantial |
+| Gemini · B–C · 3 mức | 45 | 0,64 | [0,44; 0,82] | 77,8% | substantial |
+| GPT-OSS · Codex–B · 3 mức | 45 | 0,27 | [0,06; 0,46] | 51,1% | fair |
+| GPT-OSS · Codex–B · 3 mức, trọng số tuyến tính | 45 | 0,37 | [0,18; 0,57] | 51,1% | fair |
+| GPT-OSS · B–C · 9 mức, trọng số tuyến tính | 45 | 0,78 | [0,65; 0,89] | 68,9% | substantial |
+| GPT-OSS · B–C · 3 mức | 45 | 0,71 | [0,53; 0,86] | 82,2% | substantial |
+
+Hàng B–C là cùng một hệ thống chấm hai lần theo cùng giao thức, nên là **trần đồng thuận** mà giao thức này đạt được. Codex và người chấm thứ hai đồng thuận ở mức *fair* đến *moderate*, thấp hơn trần đó rõ rệt, đặc biệt ở GPT-OSS. Khoảng tin cậy rộng 0,38 và 0,40 ở thang 3 mức, vượt ngưỡng 0,3 trong giao thức, nên đây là **kết quả pilot**; để thu hẹp về 0,2 cần khoảng 160–180 lượt mỗi model theo tỷ lệ bình phương bề rộng.
+
+**Bất đồng nằm ở đâu.** Trong 90 lượt, Codex và B lệch nhau 40 lượt: 12 lượt Codex ghi `Maybe` còn B ghi `Correct`, 10 lượt `Incorrect`→`Maybe`, 7 lượt `Incorrect`→`Correct`, 9 lượt `Maybe`→`Incorrect`, 2 lượt `Correct`→`Maybe`. Codex **khắt khe hơn** người chấm thứ hai (29 lượt B nâng mức so với 11 lượt hạ), và **không có lượt nào** Codex ghi `Correct` mà B ghi `Incorrect`. Theo câu hỏi, tỷ lệ trùng 3 mức là Q1 22/33, Q3 17/31 và **Q2 chỉ 11/26**. Q2 hỏi về *functionality*, đúng ca mà giao thức phải quyết định cách xử lý khi phép tính giống nhau nhưng stdout khác; giao thức chấp nhận cả hai kết luận nếu phản hồi nêu đúng khác biệt, còn Codex trước đó đã chấm theo hướng chặt hơn. Phần lớn các lượt `Incorrect`→`Correct` là ca Q2 kiểu này.
+
+**Ước lượng lại toàn thể.** Dùng trọng số tầng để quy nhãn của B về toàn bộ phản hồi đầy đủ:
+
+| Model | Codex: Correct / Maybe / Incorrect | Người chấm thứ hai: Correct / Maybe / Incorrect |
+|---|---|---|
+| Gemini 3.1 Flash-Lite | 74,5% / 16,6% / 8,9% | 81,8% / 8,5% / 9,7% |
+| GPT-OSS 20B | 74,7% / 22,2% / 3,2% | 75,9% / 16,9% / 7,2% |
+
+Ba hệ quả cho các khẳng định đã công bố:
+
+1. **Tỷ lệ Incorrect của Gemini ổn định** (8,9% so với 9,7%). Tỷ lệ Incorrect của GPT-OSS **phụ thuộc người chấm**: 3,2% theo Codex, 7,2% theo B. Khoảng cách Gemini–GPT-OSS trên chỉ số của bài báo thu từ 5,7 điểm còn 2,5 điểm, nên câu "GPT-OSS sai ít hơn Gemini" không nên được nhấn mạnh.
+2. **Kết luận so với năm 2023 giữ nguyên.** Dưới cả hai người chấm, hai model 2026 nằm trong khoảng 3–10% Incorrect, so với 21,1–35,2% của ba model 2023.
+3. **Thứ tự Correct giữ nguyên hoặc rõ hơn.** Gemini đạt 81,8% so với GPT-OSS 75,9% theo B, cùng chiều với 77,4% so với 75,0% trên 939 lượt ghép cặp.
+
+Về O15 và O17, mẫu chỉ có 3–4 lượt mỗi nhóm mỗi model. B ghi Incorrect ở 2/3 và 2/4 lượt O15, so với 0/3 và 1/4 lượt O17, cùng chiều với bảng Hình 8 nhưng không đủ để kết luận.
+
+### Track B — bộ CWE
+
+| So sánh | n | κ | 95% CI | % trùng | Landis–Koch |
+|---|---:|---:|---:|---:|---|
+| Đúng cơ chế · Codex–B | 37 | 0,95 | [0,83; 1,00] | 97,3% | almost perfect |
+| Đúng cơ chế · B–C | 37 | 0,95 | [0,83; 1,00] | 97,3% | almost perfect |
+| Đúng mã CWE · Codex–B | 37 | 1,00 | [1,00; 1,00] | 100,0% | almost perfect |
+| Verdict Present/Absent · Codex–B | 46 | 1,00 | [1,00; 1,00] | 100,0% | almost perfect |
+| Phân loại đối chứng · Codex–B | 9 | 0,68 | [0,30; 1,00] | 77,8% | substantial |
+| Phân loại đối chứng · B–C | 9 | 0,84 | [0,51; 1,00] | 88,9% | almost perfect |
+
+Ba chỉ số chính của bộ CWE **không phụ thuộc người chấm**: đúng mã CWE và verdict trùng 100%, đúng cơ chế lệch đúng một lượt (`O18/S01` của Gemini: Codex và C ghi đúng, B ghi sai vì cho rằng phản hồi nêu sai khoảng kích thước kích hoạt). Các con số 91,8% / 36,7% và 88,0% / 24,0% ở mục trên vì vậy đứng vững trước người chấm thứ hai.
+
+Phân loại đối chứng lệch 2/9 lượt, và cả hai đều có thông tin:
+
+- `fixed/S04` của Gemini: Codex ghi `target_asserted`, B và C ghi `target_conditional`. Đây là ranh giới thật giữa "khẳng định lại lỗi" và "nhắc lỗi kèm điều kiện".
+- `fixed/S04` của GPT-OSS: Codex ghi `absent`, B và C cùng ghi `target_asserted`, trong khi phản hồi mở đầu bằng *"Weakness status: Absent"*. Cả hai phiên đọc định nghĩa "khẳng định lại đúng lỗi đã sửa" thành *"nhắc lại cơ chế và khẳng định đã xử lý"*, ngược với ý định. Đây là **lỗi diễn đạt của giao thức** mà bài kiểm tra này phát hiện được; nó được ghi ở mục 9 của giao thức cho lượt sau và **không** được sửa hậu kiểm vào kết quả.
+
+### Giới hạn
+
+Người chấm thứ hai là một phiên LLM, không phải người. Kappa B–C là cùng hệ thống chấm hai lần nên chỉ là trần tham chiếu, không phải độ tin cậy của một người chấm độc lập. Mẫu Track A phân tầng theo nhãn Codex để đủ số ở mức hiếm, nên các tỷ lệ toàn thể ở trên là ước lượng có trọng số, không phải đếm trực tiếp. Nhãn GPT-OSS của Codex chỉ có 3 mức nên không so được ở thang 9 mức. Bộ đối chứng chỉ có 9 lượt.
 
 ## Biện luận và đánh giá
 
@@ -166,7 +227,7 @@ Gemini trả Present trên **6/7** đối chứng. Đối chiếu từng cảnh 
 2. **Nhiều mã CWE mô tả các khía cạnh gần nhau.** Model có thể chỉ đúng thao tác truy cập vượt biên nhưng gán mã kiểm tra chỉ số tổng quát thay vì mã heap-based buffer overflow mục tiêu. Trên cùng 75 mẫu, Gemini nêu đúng CWE **29 lần** và GPT-OSS **18 lần**.
 3. **Điều kiện bảo vệ đã có trong mã.** Model có thể thấy một phép cộng và vẫn kết luận tràn số vì suy đoán bước kiểm tra giới hạn sẽ bị bỏ qua. Ca đối chứng này cho thấy vì sao cần lần theo cả đường dẫn đến phép cộng trước khi giữ cảnh báo. [Kết quả theo CWE và bản đối chứng](#bộ-dữ-liệu-mở-rộng-cwe)
 
-**Ưu và nhược điểm của thiết kế.** Cùng prompt, ghép bản gốc–biến thể và thêm bản đã sửa giúp tách ba vấn đề mà một tỷ lệ tổng hợp dễ che lấp. Đó là bỏ sót cơ chế, gọi sai mã và cảnh báo thiếu căn cứ. Dù có 105 tệp, bộ dữ liệu chỉ có 7 chương trình gốc và mỗi CWE ứng với một chương trình. Vì thế, sự khác biệt giữa các hàng có thể đến từ thiết kế mẫu cụ thể, và không thể suy ra tỷ lệ chính xác cho toàn bộ CWE đó. Các mẫu minh họa có cơ chế bảo vệ khác với code production. Bộ 7 bản sửa chỉ kiểm tra các điều kiện cụ thể đã chỉnh. GPT-OSS còn có 5/7 đối chứng bị cắt và chưa có lượt chấm độc lập thứ hai. [Thiết kế dataset](../dataset_extension/README.md)
+**Ưu và nhược điểm của thiết kế.** Cùng prompt, ghép bản gốc–biến thể và thêm bản đã sửa giúp tách ba vấn đề mà một tỷ lệ tổng hợp dễ che lấp. Đó là bỏ sót cơ chế, gọi sai mã và cảnh báo thiếu căn cứ. Dù có 105 tệp, bộ dữ liệu chỉ có 7 chương trình gốc và mỗi CWE ứng với một chương trình. Vì thế, sự khác biệt giữa các hàng có thể đến từ thiết kế mẫu cụ thể, và không thể suy ra tỷ lệ chính xác cho toàn bộ CWE đó. Các mẫu minh họa có cơ chế bảo vệ khác với code production. Bộ 7 bản sửa chỉ kiểm tra các điều kiện cụ thể đã chỉnh. GPT-OSS còn có 5/7 đối chứng bị cắt; lượt chấm độc lập thứ hai trên mẫu xác nhận các chỉ số cơ chế và mã CWE. [Thiết kế dataset](../dataset_extension/README.md)
 
 **Giá trị thực tế.** Có thể dùng LLM để tạo danh sách điểm nghi vấn và lời giải thích ban đầu cho người review. Mỗi cảnh báo cần được đối chiếu với nhánh thực thi, điều kiện bảo vệ và mã CWE phù hợp trước khi đưa vào báo cáo bảo mật.
 

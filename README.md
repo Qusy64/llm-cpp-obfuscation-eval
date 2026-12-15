@@ -8,7 +8,8 @@
 - [Kỹ thuật làm rối mã C++](docs/OBFUSCATION.md) giải thích 18 nhóm O1–O18 bằng ví dụ ngắn, có mục lục và liên kết đến mã nguồn tác giả.
 - [Trình chạy Windows](windows_reproduction.py) dùng loader gốc và workbook để kiểm tra ngoại tuyến, chạy pilot hoặc chạy đầy đủ hai nhánh. [Thiết lập dữ liệu và lệnh chạy](docs/REPRODUCTION.md#chạy-trên-windows)
 - [Dataset mở rộng CWE](dataset_extension/README.md) có 7 chương trình gốc, 91 biến thể và 7 bản đối chứng đã sửa.
+- [Giao thức chấm](docs/GRADING_PROTOCOL.md) dùng thang 10 mức của tác giả; [kế hoạch tối ưu](plan.md) ghi 24 ý tưởng đã qua phản biện và lộ trình bốn giai đoạn.
 
 ## Kết quả
 
-[Bảng kết quả](results/final.md) trình bày 1.053 lượt mỗi model khi chạy lại thí nghiệm gốc và 105 lượt mỗi model trên bộ mở rộng. Bảng ghi mẫu số, tiêu chí chấm sơ bộ và số phản hồi bị cắt.
+[Bảng kết quả](results/final.md) trình bày 1.053 lượt mỗi model khi chạy lại thí nghiệm gốc và 105 lượt mỗi model trên bộ mở rộng. Bảng ghi mẫu số, tiêu chí chấm sơ bộ và số phản hồi bị cắt. Mục cuối đo mức đồng thuận giữa lượt chấm Codex và một người chấm thứ hai mù.

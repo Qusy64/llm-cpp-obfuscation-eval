@@ -227,6 +227,8 @@ Thứ tự theo ưu tiên trong bảng phần 4. Mỗi mục: Vấn đề · Ph�
 
 ### I22 — Người chấm thứ hai mù + weighted Cohen's kappa + giao thức chấm viết sẵn
 
+> **Trạng thái: đã thực hiện ngày 15/12/2026.** Giao thức ở `docs/GRADING_PROTOCOL.md`, mẫu và nhãn ở `results/second_grader/`, kết quả ở `results/final.md` mục "Độ tin cậy chấm điểm". Người chấm thứ hai là phiên LLM; phần người thật vẫn mở.
+
 - **Vấn đề:** mọi con số Track A/B đến từ **một lượt chấm Codex**, không người chấm độc lập — giới hạn đã nêu ≥ 5 lần. Không có số reliability nào thì mọi so sánh model–model về bản chất không chứng minh được.
 - **Phương pháp:**
     1. **(GĐ1)** Viết `docs/GRADING_PROTOCOL.md` với 2–3 ví dụ mẫu cho mỗi mức REU, **lấy từ mục NGOÀI mẫu đánh giá**, viết trước khi nhìn nhãn Codex trên mẫu để tránh anchoring. Giao thức cũng ghi quy tắc rút mẫu ở bước 2 để người chấm thứ hai không chọn mẫu.

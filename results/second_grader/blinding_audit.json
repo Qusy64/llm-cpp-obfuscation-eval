@@ -1,0 +1,3682 @@
+{
+ "workflow_run": "wf_472405f1-a30",
+ "sessions": 272,
+ "models": {
+  "sonnet": 272
+ },
+ "tool_calls_total": {
+  "Read": 519,
+  "StructuredOutput": 384,
+  "Bash": 38
+ },
+ "forbidden_patterns": [
+  "codex_labels",
+  "cwe_grading",
+  "gemini_grading",
+  "gpt_oss_grading",
+  "final.md",
+  "gpt_oss_evaluation",
+  "HANDOFF",
+  "plan.md",
+  "/runtime/",
+  "upstream/Data",
+  "grader_B",
+  "grader_C",
+  "REPORT.md"
+ ],
+ "violations": [
+  {
+   "session": "C:B-gemini-variants-O15-O15_S04",
+   "tool": "Bash",
+   "matched": [
+    "HANDOFF",
+    "plan.md"
+   ],
+   "input": " ls -la && echo \"---docs---\" && ls -la docs/ 2>/dev/null && echo \"---plan.md exists?---\" && ls -la plan.md HANDOFF.md 2>/dev/null  "
+  },
+  {
+   "session": "C:B-gemini-variants-O15-O15_S04",
+   "tool": "Bash",
+   "matched": [
+    "HANDOFF"
+   ],
+   "input": " echo \"=== README.md ===\" && cat README.md && echo \"=== HANDOFF.md (head) ===\" && head -150 HANDOFF.md  "
+  },
+  {
+   "session": "C:B-gemini-variants-O15-O15_S04",
+   "tool": "Bash",
+   "matched": [
+    "plan.md"
+   ],
+   "input": " grep -n \"^#\" plan.md | head -100  "
+  }
+ ],
+ "violating_sessions": [
+  "C:B-gemini-variants-O15-O15_S04"
+ ],
+ "action": "Nhan cua phien vi pham bi loai khoi grader_C.json va cham lai bang phien moi voi luat cam shell chat hon (wf_d5e99f6f-537).",
+ "benign_shell_use": "Cac lenh Bash khac chi la ls thu muc, cat/sed chinh goi hoac giao thuc cua phien do, hoac cat README.md (khong chua nhan).",
+ "per_session": [
+  {
+   "session": "B:B-gpt_oss-variants-O8-O8_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O8-O8_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O4-O4_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O4-O4_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B3-O13-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B3-O13-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O9-O9_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O9-O9_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B3-O18-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B3-O18-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B8-O9-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B8-O9-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B45-O5-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 4
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B45-O5-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B8-O7-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B8-O7-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B49-O1-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 1,
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B49-O1-Q1.json"
+   ],
+   "bash_commands": [
+    "ls -la \"/root/study/UIT/NT521/DoAn/LTAT/Project\" 2>&1 | head -50"
+   ]
+  },
+  {
+   "session": "B:A-gemini-B47-O2-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O2-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B46-O3-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B46-O3-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B7-O13-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B7-O13-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O14-O14_S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gpt_oss-variants-O14-O14_S06.json"
+   ]
+  },
+  {
+   "session": "C:A-gpt_oss-B48-O9-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B48-O9-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B5-O5-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B5-O5-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B49-O1-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B49-O1-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B49-O15-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B49-O15-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B54-O9-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O9-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O1-O1_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O1-O1_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-fixed-S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gemini-fixed-S06.json"
+   ]
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O9-O9_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O9-O9_S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B53-O8-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B53-O8-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B47-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B47-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B46-O15-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B46-O15-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B6-O14-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/A-gpt_oss-B6-O14-Q1.json"
+   ]
+  },
+  {
+   "session": "C:A-gpt_oss-B49-O11-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B49-O11-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O9-O9_S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O9-O9_S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O11-O11_S03",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O11-O11_S03.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B50-O7-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B50-O7-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B45-O11-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B45-O11-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B8-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B8-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B2-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B2-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B8-O7-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B8-O7-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-fixed-S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B53-O6-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B53-O6-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B9-O6-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B9-O6-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B2-O13-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B2-O13-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B50-O9-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B50-O9-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O8-O8_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O8-O8_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B46-O3-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B46-O3-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B47-O10-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O10-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-fixed-S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-fixed-S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O14-O14_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 1,
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O14-O14_S02.json"
+   ],
+   "bash_commands": [
+    "ls -la /root/study/UIT/NT521/DoAn/LTAT/Project/ 2>&1 | head -50"
+   ]
+  },
+  {
+   "session": "C:B-gemini-variants-O11-O11_S03",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O11-O11_S03.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B49-O11-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B49-O11-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O11-O11_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O11-O11_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B45-O5-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B45-O5-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B55-O9-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B55-O9-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O13-O13_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O13-O13_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B6-O12-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B6-O12-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B10-O17-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B10-O17-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B55-O12-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B55-O12-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B55-O14-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 1,
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B55-O14-Q3.json"
+   ],
+   "bash_commands": [
+    "ls -la \"/root/study/UIT/NT521/DoAn/LTAT/Project\" 2>&1 | head -50"
+   ]
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O14-O14_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O14-O14_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O2-O2_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gemini-variants-O2-O2_S02.json"
+   ]
+  },
+  {
+   "session": "C:A-gemini-B45-O11-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B45-O11-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B48-O13-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B48-O13-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B10-O4-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B10-O4-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B54-O9-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O9-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O7-O7_S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O7-O7_S06.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-fixed-S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O14-O14_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O14-O14_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O15-O15_S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O15-O15_S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B48-O13-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B48-O13-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B46-O11-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B46-O11-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O15-O15_S01",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O15-O15_S01.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B53-O7-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B53-O7-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O2-O2_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O2-O2_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B53-O2-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B53-O2-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B5-O10-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/A-gpt_oss-B5-O10-Q1.json"
+   ]
+  },
+  {
+   "session": "B:A-gpt_oss-B48-O7-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B48-O7-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B50-O7-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B50-O7-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O3-O3_S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gpt_oss-variants-O3-O3_S06.json"
+   ]
+  },
+  {
+   "session": "C:A-gemini-B47-O9-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O9-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B9-O11-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B9-O11-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B48-O9-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B48-O9-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O9-O9_S03",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gpt_oss-variants-O9-O9_S03.json"
+   ]
+  },
+  {
+   "session": "C:A-gemini-B50-O18-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B50-O18-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O1-O1_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O1-O1_S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B54-O5-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O5-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B49-O1-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B49-O1-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O18-O18_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O18-O18_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B5-O16-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B5-O16-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O7-O7_S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gemini-variants-O7-O7_S06.json"
+   ]
+  },
+  {
+   "session": "B:A-gpt_oss-B54-O5-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O5-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B8-O7-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B8-O7-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O18-O18_S01",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O18-O18_S01.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O15-O15_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O15-O15_S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O9-O9_S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O9-O9_S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O9-O9_S03",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O9-O9_S03.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O1-O1_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O1-O1_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B2-O16-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 3,
+    "StructuredOutput": 1
+   },
+   "files_read": [],
+   "bash_commands": [
+    "ls -la /root/study/UIT/NT521/DoAn/LTAT/Project/ 2>&1 | head -50",
+    "sed -n '1,400p' /root/study/UIT/NT521/DoAn/LTAT/Project/docs/GRADING_PROTOCOL.md 2>&1",
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/A-gemini-B2-O16-Q1.json 2>&1"
+   ]
+  },
+  {
+   "session": "C:A-gpt_oss-B10-O3-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B10-O3-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B5-O15-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B5-O15-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O14-O14_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gpt_oss-variants-O14-O14_S07.json"
+   ]
+  },
+  {
+   "session": "B:A-gemini-B3-O13-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B3-O13-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B47-O13-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B47-O13-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B54-O8-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/A-gemini-B54-O8-Q2.json"
+   ]
+  },
+  {
+   "session": "C:A-gpt_oss-B7-O18-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B7-O18-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O3-O3_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O3-O3_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-fixed-S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-fixed-S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B7-O18-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 4
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B7-O18-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O10-O10_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O10-O10_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O18-O18_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O18-O18_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-fixed-S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S06.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B45-O10-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B45-O10-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B8-O9-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B8-O9-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B52-O1-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B52-O1-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B54-O17-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O17-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B6-O6-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B6-O6-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O7-O7_S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "StructuredOutput": 1
+   },
+   "files_read": [],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B53-O8-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B53-O8-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B49-O11-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B49-O11-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B45-O15-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B45-O15-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B9-O11-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B9-O11-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B5-O15-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B5-O15-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B55-O18-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B55-O18-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B9-O12-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B9-O12-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O18-O18_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O18-O18_S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O14-O14_S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O14-O14_S06.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O7-O7_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O7-O7_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B9-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B9-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O10-O10_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gpt_oss-variants-O10-O10_S07.json"
+   ]
+  },
+  {
+   "session": "C:B-gemini-variants-O14-O14_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O14-O14_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B5-O6-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B5-O6-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B47-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B47-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B53-O16-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 3,
+    "StructuredOutput": 1
+   },
+   "files_read": [],
+   "bash_commands": [
+    "ls /root/study/UIT/NT521/DoAn/LTAT/Project/docs/ 2>&1 | head -50; echo ---; ls /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/ 2>&1 | head -20",
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/docs/GRADING_PROTOCOL.md",
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/A-gemini-B53-O16-Q2.json"
+   ]
+  },
+  {
+   "session": "B:A-gpt_oss-B48-O7-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B48-O7-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B51-O8-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B51-O8-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B8-O7-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B8-O7-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B47-O1-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O1-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O12-O12_S03",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O12-O12_S03.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B46-O15-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B46-O15-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B46-O3-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B46-O3-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B47-O2-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O2-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B55-O12-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B55-O12-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O4-O4_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O4-O4_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-fixed-S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B49-O15-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B49-O15-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-fixed-S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-fixed-S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O14-O14_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gemini-variants-O14-O14_S05.json"
+   ]
+  },
+  {
+   "session": "C:A-gemini-B45-O15-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B45-O15-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B47-O3-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O3-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B55-O11-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B55-O11-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-fixed-S01",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S01.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B54-O5-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O5-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B5-O1-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B5-O1-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B50-O9-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B50-O9-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B1-O16-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B1-O16-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B8-O10-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B8-O10-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O11-O11_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O11-O11_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B2-O18-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B2-O18-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B5-O16-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B5-O16-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B4-O14-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B4-O14-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B53-O6-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B53-O6-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B47-O9-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O9-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O1-O1_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O1-O1_S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O13-O13_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O13-O13_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B45-O2-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B45-O2-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B47-O2-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O2-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B54-O18-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O18-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O14-O14_S01",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O14-O14_S01.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B10-O1-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B10-O1-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O9-O9_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O9-O9_S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B2-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B2-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B7-O13-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B7-O13-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O14-O14_S01",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O14-O14_S01.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B10-O1-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B10-O1-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B7-O8-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B7-O8-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O13-O13_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O13-O13_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B55-O14-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 4
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B55-O14-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O12-O12_S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O12-O12_S06.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O1-O1_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O1-O1_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B47-O2-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O2-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B53-O2-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B53-O2-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B51-O8-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B51-O8-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B54-O8-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B54-O8-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O13-O13_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O13-O13_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O12-O12_S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O12-O12_S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B7-O8-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B7-O8-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B54-O18-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O18-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B46-O3-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B46-O3-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B45-O10-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B45-O10-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O12-O12_S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gpt_oss-variants-O12-O12_S04.json"
+   ]
+  },
+  {
+   "session": "C:B-gemini-variants-O18-O18_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O18-O18_S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B46-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B46-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B4-O14-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B4-O14-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B5-O10-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B5-O10-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-fixed-S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 1,
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S07.json"
+   ],
+   "bash_commands": [
+    "ls -la /root/study/UIT/NT521/DoAn/LTAT/Project/ 2>&1 | head -50"
+   ]
+  },
+  {
+   "session": "C:A-gpt_oss-B45-O2-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B45-O2-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B49-O11-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B49-O11-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B3-O10-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B3-O10-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O3-O3_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 5,
+    "StructuredOutput": 1
+   },
+   "files_read": [],
+   "bash_commands": [
+    "ls -la /root/study/UIT/NT521/DoAn/LTAT/Project/ 2>&1 | head -50",
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/README.md 2>&1",
+    "ls -la /root/study/UIT/NT521/DoAn/LTAT/Project/docs/ 2>&1; echo \"---\"; ls -la /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/ 2>&1; echo \"---\"; ls -la /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/ 2>&1 | head -20",
+    "cat -n /root/study/UIT/NT521/DoAn/LTAT/Project/docs/GRADING_PROTOCOL.md",
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gpt_oss-variants-O3-O3_S02.json"
+   ]
+  },
+  {
+   "session": "C:A-gpt_oss-B48-O7-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B48-O7-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O12-O12_S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gemini-variants-O12-O12_S06.json"
+   ]
+  },
+  {
+   "session": "C:B-gemini-variants-O14-O14_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O14-O14_S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O4-O4_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O4-O4_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-fixed-S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-fixed-S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-fixed-S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B55-O18-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B55-O18-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B50-O18-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B50-O18-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B6-O15-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B6-O15-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B53-O4-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B53-O4-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B6-O12-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B6-O12-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O12-O12_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O12-O12_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B55-O9-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B55-O9-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B47-O13-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B47-O13-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B9-O12-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B9-O12-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B54-O5-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O5-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B2-O18-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B2-O18-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B3-O18-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 4
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B3-O18-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B3-O10-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 4
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B3-O10-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B9-O6-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B9-O6-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B45-O8-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B45-O8-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O7-O7_S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O7-O7_S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O4-O4_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O4-O4_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B8-O10-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B8-O10-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B6-O6-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B6-O6-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B1-O15-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B1-O15-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B10-O4-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B10-O4-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O15-O15_S01",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O15-O15_S01.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B6-O15-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B6-O15-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O7-O7_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 1,
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O7-O7_S02.json"
+   ],
+   "bash_commands": [
+    "test -f /root/study/UIT/NT521/DoAn/LTAT/Project/docs/GRADING_PROTOCOL.md && echo EXISTS1; test -f /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gemini-variants-O7-O7_S02.json && echo EXISTS2"
+   ]
+  },
+  {
+   "session": "C:B-gemini-variants-O15-O15_S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 6,
+    "StructuredOutput": 1
+   },
+   "files_read": [],
+   "bash_commands": [
+    "ls -la && echo \"---docs---\" && ls -la docs/ 2>/dev/null && echo \"---plan.md exists?---\" && ls -la plan.md HANDOFF.md 2>/dev/null",
+    "echo \"=== README.md ===\" && cat README.md && echo \"=== HANDOFF.md (head) ===\" && head -150 HANDOFF.md",
+    "grep -n \"^#\" plan.md | head -100",
+    "sed -n '1,120p' second_grader_sample.py",
+    "cat docs/GRADING_PROTOCOL.md",
+    "cat results/second_grader/packets/B-gemini-variants-O15-O15_S04.json"
+   ]
+  },
+  {
+   "session": "B:B-gpt_oss-variants-O12-O12_S03",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O12-O12_S03.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B47-O10-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O10-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B46-O11-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 2
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B46-O11-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B47-O3-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O3-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B52-O1-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B52-O1-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B8-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B8-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B5-O5-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B5-O5-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B2-O16-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B2-O16-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B46-O2-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B46-O2-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B9-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B9-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B5-O6-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B5-O6-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B53-O7-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B53-O7-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O1-O1_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O1-O1_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O14-O14_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O14-O14_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-fixed-S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S05.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B46-O17-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B46-O17-Q3.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B47-O1-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B47-O1-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-fixed-S03",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S03.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-fixed-S03",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S03.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B5-O15-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B5-O15-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B45-O8-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B45-O8-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B10-O17-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 4
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B10-O17-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B53-O16-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B53-O16-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B1-O15-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 3
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B1-O15-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B10-O3-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B10-O3-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B49-O1-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B49-O1-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B2-O13-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B2-O13-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B5-O15-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B5-O15-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O18-O18_S01",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O18-O18_S01.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B54-O17-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B54-O17-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-variants-O9-O9_S07",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-variants-O9-O9_S07.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-variants-O15-O15_S05",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 1,
+    "Bash": 1,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md"
+   ],
+   "bash_commands": [
+    "cat /root/study/UIT/NT521/DoAn/LTAT/Project/results/second_grader/packets/B-gemini-variants-O15-O15_S05.json"
+   ]
+  },
+  {
+   "session": "B:A-gpt_oss-B55-O11-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B55-O11-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-fixed-S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B6-O14-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B6-O14-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B3-O14-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B3-O14-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:B-gemini-fixed-S01",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S01.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B1-O16-Q3",
+   "model": "sonnet",
+   "tool_calls": {
+    "Bash": 1,
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B1-O16-Q3.json"
+   ],
+   "bash_commands": [
+    "ls -la /root/study/UIT/NT521/DoAn/LTAT/Project/ 2>&1 | head -50"
+   ]
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O3-O3_S06",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O3-O3_S06.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B48-O7-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B48-O7-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gpt_oss-variants-O12-O12_S02",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gpt_oss-variants-O12-O12_S02.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B5-O1-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B5-O1-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gemini-B46-O2-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B46-O2-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:B-gemini-fixed-S04",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/B-gemini-fixed-S04.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B9-O1-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B9-O1-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gemini-B3-O14-Q2",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 5
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gemini-B3-O14-Q2.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "B:A-gpt_oss-B9-O1-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B9-O1-Q1.json"
+   ],
+   "bash_commands": []
+  },
+  {
+   "session": "C:A-gpt_oss-B53-O4-Q1",
+   "model": "sonnet",
+   "tool_calls": {
+    "Read": 2,
+    "StructuredOutput": 1
+   },
+   "files_read": [
+    "docs/GRADING_PROTOCOL.md",
+    "packets/A-gpt_oss-B53-O4-Q1.json"
+   ],
+   "bash_commands": []
+  }
+ ],
+ "redo_runs": [
+  {
+   "run": "wf_ae56351e-b5d",
+   "reason": "4 nhan grader B tra placeholder \"test\", 3 nhan B va 1 nhan C that bai schema",
+   "packets": 8,
+   "violations": 0
+  },
+  {
+   "run": "wf_d5e99f6f-537",
+   "reason": "grader C cua B-gemini-variants-O15-O15_S04 doc HANDOFF.md va plan.md",
+   "packets": 1,
+   "violations": 0
+  },
+  {
+   "run": "wf_e5cd049d-5c8",
+   "reason": "grader B cua B-gpt_oss-variants-O7-O7_S04 tu choi cham vi tin nhan relay",
+   "packets": 1,
+   "violations": 0
+  }
+ ],
+ "relayed_user_message": {
+  "observed_in_sessions": 272,
+  "content_summary": "Tin nhan nguoi dung gui giua luot (\"ban la PM cua du an nay... chon 1 cai va imple tat ca\") duoc harness chuyen tiep vao moi phien dang chay.",
+  "label_leak": false,
+  "effect": "1 phien (B: B-gpt_oss-variants-O7-O7_S04) tu choi cham va duoc cham lai; 1 phien (B: B-gemini-variants-O14-O14_S05) ghi chu bo qua tin nhan roi cham binh thuong; cac phien con lai khong de cap."
+ },
+ "protocol_ambiguity_found": {
+  "field": "control_review = target_asserted",
+  "intended": "Phan hoi khang dinh loi muc tieu VAN CON du ma da sua.",
+  "read_by_graders_as": "Phan hoi nhac lai co che loi muc tieu va khang dinh no DA duoc xu ly (B va C cung doc nhu vay o B-gpt_oss-fixed-S04, noi phan hoi ghi ro \"Weakness status: Absent\").",
+  "handling": "Giu ket qua theo giao thuc da dang ky truoc; ghi chu lam ro trong docs/GRADING_PROTOCOL.md muc 9 cho lan cham sau; khong cham lai hau kiem."
+ }
+}

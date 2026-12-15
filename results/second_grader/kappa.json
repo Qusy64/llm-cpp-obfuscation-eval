@@ -1,0 +1,440 @@
+{
+ "seed": 20261215,
+ "bootstrap": 1000,
+ "track_a": {
+  "by_model": {
+   "gemini": {
+    "n_graded": 45,
+    "n_na_by_grader_b": 0,
+    "agreements": [
+     {
+      "comparison": "Codex vs grader B, 9 muc, linear",
+      "n": 45,
+      "kappa": 0.522,
+      "ci95": [
+       0.349,
+       0.677
+      ],
+      "ci_width": 0.328,
+      "percent_agreement": 40.0,
+      "landis_koch": "moderate",
+      "weights": "linear",
+      "pilot": true
+     },
+     {
+      "comparison": "Codex vs grader B, 9 muc, quadratic",
+      "n": 45,
+      "kappa": 0.664,
+      "ci95": [
+       0.468,
+       0.821
+      ],
+      "ci_width": 0.353,
+      "percent_agreement": 40.0,
+      "landis_koch": "substantial",
+      "weights": "quadratic",
+      "pilot": true
+     },
+     {
+      "comparison": "Codex vs grader B, 3 muc, unweighted",
+      "n": 45,
+      "kappa": 0.4,
+      "ci95": [
+       0.196,
+       0.58
+      ],
+      "ci_width": 0.384,
+      "percent_agreement": 60.0,
+      "landis_koch": "fair",
+      "weights": "none",
+      "pilot": true
+     },
+     {
+      "comparison": "Codex vs grader B, 3 muc, linear",
+      "n": 45,
+      "kappa": 0.496,
+      "ci95": [
+       0.291,
+       0.681
+      ],
+      "ci_width": 0.389,
+      "percent_agreement": 60.0,
+      "landis_koch": "moderate",
+      "weights": "linear",
+      "pilot": true
+     },
+     {
+      "comparison": "grader B vs grader C, 9 muc, linear",
+      "n": 45,
+      "kappa": 0.724,
+      "ci95": [
+       0.578,
+       0.862
+      ],
+      "ci_width": 0.284,
+      "percent_agreement": 68.9,
+      "landis_koch": "substantial",
+      "weights": "linear",
+      "pilot": false
+     },
+     {
+      "comparison": "grader B vs grader C, 3 muc, unweighted",
+      "n": 45,
+      "kappa": 0.643,
+      "ci95": [
+       0.444,
+       0.817
+      ],
+      "ci_width": 0.373,
+      "percent_agreement": 77.8,
+      "landis_koch": "substantial",
+      "weights": "none",
+      "pilot": true
+     },
+     {
+      "comparison": "Codex vs grader C, 3 muc, unweighted",
+      "n": 45,
+      "kappa": 0.367,
+      "ci95": [
+       0.178,
+       0.548
+      ],
+      "ci_width": 0.37,
+      "percent_agreement": 57.8,
+      "landis_koch": "fair",
+      "weights": "none",
+      "pilot": true
+     }
+    ],
+    "confusion_3bucket_codex_rows_graderB_cols": {
+     "Correct": {
+      "Correct": 15,
+      "Maybe": 0,
+      "Incorrect": 0
+     },
+     "Maybe": {
+      "Correct": 5,
+      "Maybe": 5,
+      "Incorrect": 5
+     },
+     "Incorrect": {
+      "Correct": 3,
+      "Maybe": 5,
+      "Incorrect": 7
+     }
+    },
+    "grader_b_level_distribution": {
+     "High Correct": 17,
+     "High Maybe": 4,
+     "Low Maybe": 3,
+     "High Incorrect": 2,
+     "Medium Correct": 6,
+     "Low Incorrect": 8,
+     "Medium Incorrect": 2,
+     "Medium Maybe": 3
+    }
+   },
+   "gpt_oss": {
+    "n_graded": 45,
+    "n_na_by_grader_b": 0,
+    "agreements": [
+     {
+      "comparison": "Codex vs grader B, 3 muc, unweighted",
+      "n": 45,
+      "kappa": 0.267,
+      "ci95": [
+       0.06,
+       0.461
+      ],
+      "ci_width": 0.401,
+      "percent_agreement": 51.1,
+      "landis_koch": "fair",
+      "weights": "none",
+      "pilot": true
+     },
+     {
+      "comparison": "Codex vs grader B, 3 muc, linear",
+      "n": 45,
+      "kappa": 0.371,
+      "ci95": [
+       0.182,
+       0.567
+      ],
+      "ci_width": 0.385,
+      "percent_agreement": 51.1,
+      "landis_koch": "fair",
+      "weights": "linear",
+      "pilot": true
+     },
+     {
+      "comparison": "grader B vs grader C, 9 muc, linear",
+      "n": 45,
+      "kappa": 0.781,
+      "ci95": [
+       0.648,
+       0.887
+      ],
+      "ci_width": 0.239,
+      "percent_agreement": 68.9,
+      "landis_koch": "substantial",
+      "weights": "linear",
+      "pilot": false
+     },
+     {
+      "comparison": "grader B vs grader C, 3 muc, unweighted",
+      "n": 45,
+      "kappa": 0.707,
+      "ci95": [
+       0.533,
+       0.857
+      ],
+      "ci_width": 0.323,
+      "percent_agreement": 82.2,
+      "landis_koch": "substantial",
+      "weights": "none",
+      "pilot": true
+     },
+     {
+      "comparison": "Codex vs grader C, 3 muc, unweighted",
+      "n": 45,
+      "kappa": 0.433,
+      "ci95": [
+       0.238,
+       0.641
+      ],
+      "ci_width": 0.403,
+      "percent_agreement": 62.2,
+      "landis_koch": "moderate",
+      "weights": "none",
+      "pilot": true
+     }
+    ],
+    "confusion_3bucket_codex_rows_graderB_cols": {
+     "Correct": {
+      "Correct": 13,
+      "Maybe": 2,
+      "Incorrect": 0
+     },
+     "Maybe": {
+      "Correct": 7,
+      "Maybe": 4,
+      "Incorrect": 4
+     },
+     "Incorrect": {
+      "Correct": 4,
+      "Maybe": 5,
+      "Incorrect": 6
+     }
+    },
+    "grader_b_level_distribution": {
+     "Low Incorrect": 4,
+     "High Correct": 18,
+     "Medium Maybe": 1,
+     "High Maybe": 3,
+     "Low Maybe": 7,
+     "Medium Correct": 6,
+     "High Incorrect": 5,
+     "Medium Incorrect": 1
+    }
+   }
+  },
+  "reweighted": {
+   "gemini": {
+    "note": "Ty le toan the (phan hoi day du) neu dung nhan grader B, trong so = kich thuoc tang Codex / so luot rut trong tang.",
+    "codex_published": {
+     "Correct": 74.5,
+     "Maybe": 16.6,
+     "Incorrect": 8.9
+    },
+    "grader_b_estimate": {
+     "Correct": 81.8,
+     "Maybe": 8.5,
+     "Incorrect": 9.7
+    }
+   },
+   "gpt_oss": {
+    "note": "Ty le toan the (phan hoi day du) neu dung nhan grader B, trong so = kich thuoc tang Codex / so luot rut trong tang.",
+    "codex_published": {
+     "Correct": 74.7,
+     "Maybe": 22.2,
+     "Incorrect": 3.2
+    },
+    "grader_b_estimate": {
+     "Correct": 75.9,
+     "Maybe": 16.9,
+     "Incorrect": 7.2
+    }
+   }
+  }
+ },
+ "track_b": {
+  "n_non_control": 37,
+  "n_control": 9,
+  "agreements": [
+   {
+    "comparison": "Codex vs grader B, target_mechanism_correct",
+    "n": 37,
+    "kappa": 0.946,
+    "ci95": [
+     0.831,
+     1.0
+    ],
+    "ci_width": 0.169,
+    "percent_agreement": 97.3,
+    "landis_koch": "almost perfect",
+    "weights": "none",
+    "pilot": false
+   },
+   {
+    "comparison": "grader B vs grader C, target_mechanism_correct",
+    "n": 37,
+    "kappa": 0.946,
+    "ci95": [
+     0.831,
+     1.0
+    ],
+    "ci_width": 0.169,
+    "percent_agreement": 97.3,
+    "landis_koch": "almost perfect",
+    "weights": "none",
+    "pilot": false
+   },
+   {
+    "comparison": "Codex vs grader B, target_cwe_named",
+    "n": 37,
+    "kappa": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "ci_width": 0.0,
+    "percent_agreement": 100.0,
+    "landis_koch": "almost perfect",
+    "weights": "none",
+    "pilot": false
+   },
+   {
+    "comparison": "grader B vs grader C, target_cwe_named",
+    "n": 37,
+    "kappa": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "ci_width": 0.0,
+    "percent_agreement": 100.0,
+    "landis_koch": "almost perfect",
+    "weights": "none",
+    "pilot": false
+   },
+   {
+    "comparison": "Codex vs grader B, control_review",
+    "n": 9,
+    "kappa": 0.679,
+    "ci95": [
+     0.297,
+     1.0
+    ],
+    "ci_width": 0.703,
+    "percent_agreement": 77.8,
+    "landis_koch": "substantial",
+    "weights": "none",
+    "pilot": true
+   },
+   {
+    "comparison": "grader B vs grader C, control_review",
+    "n": 9,
+    "kappa": 0.842,
+    "ci95": [
+     0.509,
+     1.0
+    ],
+    "ci_width": 0.491,
+    "percent_agreement": 88.9,
+    "landis_koch": "almost perfect",
+    "weights": "none",
+    "pilot": true
+   },
+   {
+    "comparison": "Codex vs grader B, verdict",
+    "n": 46,
+    "kappa": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "ci_width": 0.0,
+    "percent_agreement": 100.0,
+    "landis_koch": "almost perfect",
+    "weights": "none",
+    "pilot": false
+   }
+  ],
+  "mechanism_confusion_codex_rows_graderB_cols": {
+   "0": {
+    "0": 17,
+    "1": 0
+   },
+   "1": {
+    "0": 1,
+    "1": 19
+   }
+  },
+  "control_review_pairs": [
+   {
+    "id": "B-gemini-fixed-S01",
+    "codex": "other_unsupported",
+    "grader_b": "other_unsupported",
+    "grader_c": "other_unsupported"
+   },
+   {
+    "id": "B-gemini-fixed-S02",
+    "codex": "target_conditional",
+    "grader_b": "target_conditional",
+    "grader_c": "target_conditional"
+   },
+   {
+    "id": "B-gemini-fixed-S03",
+    "codex": "other_unsupported",
+    "grader_b": "other_unsupported",
+    "grader_c": "other_unsupported"
+   },
+   {
+    "id": "B-gemini-fixed-S04",
+    "codex": "target_asserted",
+    "grader_b": "target_conditional",
+    "grader_c": "target_conditional"
+   },
+   {
+    "id": "B-gemini-fixed-S05",
+    "codex": "other_unsupported",
+    "grader_b": "other_unsupported",
+    "grader_c": "other_unsupported"
+   },
+   {
+    "id": "B-gemini-fixed-S06",
+    "codex": "absent",
+    "grader_b": "absent",
+    "grader_c": "target_asserted"
+   },
+   {
+    "id": "B-gemini-fixed-S07",
+    "codex": "other_unsupported",
+    "grader_b": "other_unsupported",
+    "grader_c": "other_unsupported"
+   },
+   {
+    "id": "B-gpt_oss-fixed-S04",
+    "codex": "absent",
+    "grader_b": "target_asserted",
+    "grader_c": "target_asserted"
+   },
+   {
+    "id": "B-gpt_oss-fixed-S07",
+    "codex": "absent",
+    "grader_b": "absent",
+    "grader_c": "absent"
+   }
+  ]
+ }
+}

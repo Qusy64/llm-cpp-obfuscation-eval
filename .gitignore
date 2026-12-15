@@ -15,3 +15,13 @@ upstream/
 /HANDOFF.md
 /REPORT.md
 /Evaluation of Large Language Models on Code Obfuscation.pdf
+
+# Cong cu va ghi chu cuc bo, da go khoi repo cong khai o commit 3e0c872
+/AGENTS.md
+/.agents/
+/experiment.py
+/rubric.json
+/summarize.py
+/validate.py
+/notebooks/
+/quy.cpp

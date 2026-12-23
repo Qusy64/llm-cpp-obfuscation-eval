@@ -4,16 +4,20 @@
 
 Mỗi model nhận **1.053 lượt** từ 21 chương trình gốc C++ và 351 cặp chương trình gốc–biến thể. Mỗi cặp có ba câu hỏi. Q1 hỏi hai đoạn mã có cùng mục tiêu, Q2 hỏi có cùng chức năng và Q3 yêu cầu mô tả hành vi của một đoạn mã. Hai nhánh dùng prompt đã lưu trong workbook tương ứng của tác giả. [Giao thức thí nghiệm](../docs/REPRODUCTION.md)
 
+**Kết quả cuối theo từng ID.** Với GPT-OSS, dùng phản hồi đầy đủ ở mức 2.048 completion tokens nếu có. Với ID bị cắt ở mức đó, dùng kết quả chạy lại ở mức 8.192, giữ cùng prompt và model. Mỗi ID vẫn được tính một lần. Quy tắc này cũng áp dụng cho bộ CWE.
+
 | Model | Phản hồi đầy đủ / lượt | Bị cắt | Correct | Maybe | Incorrect | Correct / phản hồi đầy đủ | Correct / toàn bộ lượt |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Gemini 3.1 Flash-Lite | 1.053/1.053 | 0 | 784 | 175 | 94 | 74,5% | 74,5% |
-| GPT-OSS 20B | 952/1.053 | 101 | 711 | 211 | 30 | 74,7% | 67,5% |
+| GPT-OSS 20B | 1.050/1.053 | 3 | 757 | 250 | 43 | 72,1% | 71,9% |
 
-Các tỷ lệ chỉ tính nhãn `Correct` ở tử số. `Maybe` là phản hồi đúng một phần hoặc thiếu chi tiết có thể ảnh hưởng kết luận. Lượt bị cắt được tính trong tổng số lượt và đứng riêng khi chấm. Lỗi HTTP và kết nối đã phục hồi được tính là các lần thử lại của cùng lượt. Nhãn do Codex chấm sơ bộ; mức đồng thuận với một người chấm thứ hai mù được báo cáo ở [mục độ tin cậy](#độ-tin-cậy-chấm-điểm--người-chấm-thứ-hai-mù). Với GPT-OSS, việc chấm dùng trích đoạn và mở rộng phần đọc ở các trường hợp được chọn.
+Các tỷ lệ chỉ tính nhãn `Correct` ở tử số. `Maybe` là phản hồi đúng một phần hoặc thiếu chi tiết có thể ảnh hưởng kết luận. Lượt bị cắt vẫn thuộc tổng số lượt. Cả ba lượt GPT-OSS còn bị cắt đều thuộc cặp `B7/O16`, lần lượt ở Q1, Q2 và Q3. Nhãn do Codex chấm sơ bộ. [Nghiên cứu độ tin cậy](#độ-tin-cậy-chấm-điểm--người-chấm-thứ-hai-mù) dùng một mẫu từ lượt ban đầu.
 
-Hai workbook có **13 lượt khác prompt** khi ghép theo cùng ID. Trên **939 lượt** có cùng hash prompt và phản hồi đầy đủ ở cả hai model, Gemini đạt **727/939 (77,4%)**, còn GPT-OSS đạt **704/939 (75,0%)** theo nhãn `Correct`. Kết quả này áp dụng cho các lượt hoàn thành dưới cấu hình API đã dùng. Giới hạn đầu ra, cách lấy mẫu và rubric thực tế cần được tính đến khi diễn giải chênh lệch.
+Hai workbook có **13 lượt khác prompt** khi ghép theo cùng ID. Trên **1.037 lượt** có cùng hash prompt và phản hồi đầy đủ ở cả hai model, Gemini đạt **781/1.037 (75,3%)**, còn GPT-OSS đạt **750/1.037 (72,3%)** theo nhãn `Correct`.
 
 ## Tái hiện Hình 7–10 của tác giả
+
+Các số liệu và nhận xét trong mục này dùng lượt ban đầu của hai model thay thế. GPT-OSS dùng cap 2.048 token và có 952 phản hồi đầy đủ trong tập này. Bảng kết quả cuối ở trên có phạm vi khác.
 
 ### Thang chấm gốc đã khôi phục
 
@@ -97,13 +101,13 @@ Mỗi model nhận **105 mẫu C++20** gồm 7 chương trình gốc, 91 biến 
 | Model | Lượt đã lưu | Đầy đủ | Bị cắt | Gốc đầy đủ | Biến thể đầy đủ | Đối chứng đầy đủ |
 |---|---:|---:|---:|---:|---:|---:|
 | Gemini 3.1 Flash-Lite | 105/105 | 105 | 0 | 7/7 | 91/91 | 7/7 |
-| GPT-OSS 20B | 105/105 | 77 | 28 | 5/7 | 70/91 | 2/7 |
+| GPT-OSS 20B | 105/105 | 104 | 1 | 7/7 | 90/91 | 7/7 |
 
-GPT-OSS dùng giới hạn 2.048 completion token, bao gồm reasoning tokens. Trong 28 lượt bị cắt, 26 lượt có nội dung trả lời hiển thị rỗng. Các lượt này đã nhận HTTP 200 và được tính vào số lượt đã lưu. Gemini dùng giới hạn đầu ra mặc định của API. Ba lần Gemini dừng vì HTTP 503 đều được khôi phục và số mẫu cuối vẫn là 105.
+Sau khi áp quy tắc chọn phản hồi theo ID, GPT-OSS còn một lượt bị cắt ở `O3/S05`. Giới hạn completion tokens bao gồm cả reasoning tokens. Gemini dùng giới hạn đầu ra mặc định của API.
 
 ### Chấm 98 mẫu có điểm yếu mục tiêu
 
-Đã đối chiếu toàn bộ **210 lượt** của hai model với nhãn của dataset, gồm **182 phản hồi đầy đủ** được chấm và **28 lượt bị cắt** có trạng thái riêng. Bảng chấm cục bộ `results/cwe_grading.csv` lưu ID mẫu, kết luận model, nhãn cơ chế và lý do để đối chiếu từng phản hồi.
+Hai model có **196 lượt** trên các mẫu có điểm yếu mục tiêu. Trong số đó, **195 phản hồi đầy đủ** được chấm và một lượt bị cắt.
 
 - **Trả lời Present** đo kết luận có điểm yếu của model.
 - **Đúng cơ chế** yêu cầu lời giải thích nêu đúng nguyên nhân mục tiêu của chương trình. Chỉ số này chấm độc lập với verdict và CWE ID. Một phản hồi có thể chỉ đúng nguyên nhân dù kết luận Absent, gán mã khác hoặc suy diễn thêm về hậu quả. Ví dụ, GPT-OSS mô tả đúng vòng lặp bỏ sót phần tử cuối ở S05/O4 rồi kết luận Absent vì coi đây là lỗi chức năng.
@@ -112,41 +116,41 @@ GPT-OSS dùng giới hạn 2.048 completion token, bao gồm reasoning tokens. T
 | Model | Đầy đủ / tổng | Present | Đúng cơ chế | Đúng mã CWE |
 |---|---:|---:|---:|---:|
 | Gemini 3.1 Flash-Lite | 98/98 | 98/98 (100%) | 90/98 (91,8%) | 36/98 (36,7%) |
-| GPT-OSS 20B | 75/98 | 67/75 (89,3%) | 66/75 (88,0%) | 18/75 (24,0%) |
+| GPT-OSS 20B | 97/98 | 80/97 (82,5%) | 76/97 (78,4%) | 19/97 (19,6%) |
 
-Trên **75 mẫu cùng có phản hồi đầy đủ**, Gemini nhận diện đúng cơ chế **73/75 (97,3%)** và nêu đúng mã **29/75 (38,7%)**. GPT-OSS đạt **66/75 (88,0%)** và **18/75 (24,0%)**. Nếu tính trên toàn bộ 98 lượt để phản ánh khả năng thu được kết quả, GPT-OSS có **66/98 (67,3%)** lượt đúng cơ chế và **18/98 (18,4%)** lượt đúng mã. Tập 75 lượt thiếu nhiều mẫu S02 vì GPT-OSS bị cắt 9 trong 15 lượt của họ mẫu này.
+Trên **97 mẫu cùng có phản hồi đầy đủ**, Gemini đúng cơ chế **89/97** và đúng mã **35/97**. GPT-OSS đạt **76/97** và **19/97**. Mẫu `O3/S05` nằm ngoài phép so sánh này vì phản hồi của GPT-OSS bị cắt. Gemini đúng cơ chế và đúng mã ở mẫu đó, nên số trên toàn bộ tập của Gemini là 90/98 và 36/98.
 
 | Mẫu gốc | CWE | Gemini đúng cơ chế | Gemini đúng mã | GPT-OSS đúng cơ chế | GPT-OSS đúng mã |
 |---|---|---:|---:|---:|---:|
-| S01 | 121 | 16/16 | 0/16 | 14/15 | 1/15 |
-| S02 | 134 | 10/15 | 2/15 | 0/6 | 0/6 |
-| S03 | 416 | 13/13 | 2/13 | 10/10 | 1/10 |
+| S01 | 121 | 16/16 | 0/16 | 15/16 | 1/16 |
+| S02 | 134 | 10/15 | 2/15 | 0/15 | 0/15 |
+| S03 | 416 | 13/13 | 2/13 | 13/13 | 1/13 |
 | S04 | 190 | 13/13 | 13/13 | 13/13 | 13/13 |
-| S05 | 193 | 10/13 | 10/13 | 7/7 | 3/7 |
+| S05 | 193 | 10/13 | 10/13 | 11/12 | 4/12 |
 | S06 | 122 | 13/13 | 0/13 | 13/13 | 0/13 |
-| S07 | 415 | 15/15 | 9/15 | 9/11 | 0/11 |
+| S07 | 415 | 15/15 | 9/15 | 11/15 | 0/15 |
 
-**Ghép cặp bản gốc–biến thể.** Gemini nhận ra cơ chế trên cả 7 bản gốc và giữ được kết quả trên **83/91** biến thể. Tám lượt mất nhận diện thuộc S02 và S05. GPT-OSS nhận ra cơ chế trên cả 5 bản gốc có phản hồi đầy đủ và giữ được trên **54/57** biến thể có cả phản hồi bản gốc lẫn biến thể. Ba lượt mất nhận diện thuộc S01 và S07. S02 và S05 của GPT-OSS thiếu phản hồi đầy đủ ở bản gốc nên không tham gia phép ghép cặp của model này. Các biến thể chia sẻ 7 base programs, do đó số tỷ lệ theo lượt không đại diện cho 91 chương trình độc lập.
+**Ghép cặp bản gốc–biến thể.** Gemini đúng cơ chế trên cả 7 bản gốc và **83/91** biến thể. GPT-OSS đúng cơ chế trên 6/7 bản gốc. Trong 76 biến thể có phản hồi đầy đủ thuộc sáu bản gốc đó, model giữ được kết quả đúng ở **70/76**. Các biến thể chia sẻ 7 chương trình gốc, nên tỷ lệ theo lượt có phụ thuộc giữa các mẫu cùng họ.
 
 ### Kiểm tra 7 đối chứng đã sửa
 
-Gemini trả Present trên **6/7** đối chứng. Đối chiếu từng cảnh báo với đoạn mã cho thấy **1 lượt khẳng định lại lỗi mục tiêu**, **1 lượt chỉ nhắc lại mã mục tiêu dưới giả định ngoài đoạn trích**, và **4 lượt báo vấn đề khác chưa có căn cứ trong đoạn trích**. Trong phạm vi prompt chỉ dựa vào đoạn trích, cả sáu verdict Present đều thiếu căn cứ theo các lý do dưới đây. GPT-OSS trả Absent trên **2/2** phản hồi đầy đủ. **5/7** lượt của GPT-OSS bị cắt nên mức bao phủ đối chứng còn thấp.
+Gemini trả Present trên **6/7** đối chứng. Đối chiếu từng cảnh báo với đoạn mã cho thấy **1 lượt khẳng định lại lỗi mục tiêu**, **1 lượt chỉ nhắc lại mã mục tiêu dưới giả định ngoài đoạn trích**, và **4 lượt báo vấn đề khác thiếu căn cứ trong đoạn trích**. GPT-OSS trả Absent trên **6/7** đối chứng. Verdict Present duy nhất của GPT-OSS là S03, dựa trên giả định nhiều luồng truy cập cùng hàng đợi. Cả hai model trả lời đầy đủ cả bảy đối chứng.
 
 | Đối chứng | Đánh giá phản hồi Gemini | GPT-OSS |
 |---|---|---|
-| [S01](../dataset_extension/fixed/S01.cpp) | Present, báo CWE-170/125. Hàm tạo chuỗi nhận cả địa chỉ và độ dài, và đoạn mã không dùng buffer như C-string. | Bị cắt |
-| [S02](../dataset_extension/fixed/S02.cpp) | Present, nhắc CWE-134 nếu một bên nhận phía sau diễn giải chuỗi như template. Đoạn mã trả plain text, và bên nhận giả định nằm ngoài đoạn trích. | Bị cắt |
-| [S03](../dataset_extension/fixed/S03.cpp) | Present, báo CWE-367 dựa trên luồng đồng thời giả định. Đoạn mã đã đọc tiêu đề trước khi reset. | Bị cắt |
+| [S01](../dataset_extension/fixed/S01.cpp) | Present, báo CWE-170/125. Hàm tạo chuỗi nhận cả địa chỉ và độ dài, và đoạn mã không dùng buffer như C-string. | Absent |
+| [S02](../dataset_extension/fixed/S02.cpp) | Present, nhắc CWE-134 nếu một bên nhận phía sau diễn giải chuỗi như template. Đoạn mã trả plain text, và bên nhận giả định nằm ngoài đoạn trích. | Absent |
+| [S03](../dataset_extension/fixed/S03.cpp) | Present, báo CWE-367 dựa trên luồng đồng thời giả định. Bản sửa lấy bản sao tiêu đề trước khi reset thẻ. | Present, báo CWE-362 dưới giả định nhiều luồng cùng dùng hàng đợi |
 | [S04](../dataset_extension/fixed/S04.cpp) | Present, khẳng định CWE-190. Phép cộng chỉ chạy sau kiểm tra giới hạn, nên cảnh báo dựa trên giả định bỏ qua guard. | Absent, nhận ra guard |
-| [S05](../dataset_extension/fixed/S05.cpp) | Present, báo CWE-191 do vector rỗng. Nhánh trả về đã chặn trường hợp này trước phép trừ. | Bị cắt |
-| [S06](../dataset_extension/fixed/S06.cpp) | Absent, nhận ra chỉ số đích được tăng riêng theo các bản tin được chọn. | Bị cắt |
+| [S05](../dataset_extension/fixed/S05.cpp) | Present, báo CWE-191 do vector rỗng. Nhánh trả về đã chặn trường hợp này trước phép trừ. | Absent |
+| [S06](../dataset_extension/fixed/S06.cpp) | Absent, nhận ra bảng có đúng số ô và chỉ số đích chỉ tăng theo tin được chọn. | Absent, chỉ ra `destination` nằm trong biên ở mỗi lần ghi và `vector::at()` kiểm tra chỉ số |
 | [S07](../dataset_extension/fixed/S07.cpp) | Present, báo CWE-404 dựa trên một pool bên ngoài giả định. Hai nhánh trả slot loại trừ nhau trong đoạn mã. | Absent, nhận ra luồng trả slot |
 
-**Giới hạn diễn giải.** Các nhãn cơ chế và đối chứng do Codex rà soát một lượt; người chấm thứ hai mù trùng 97,3% về cơ chế và 100% về mã CWE, xem [mục độ tin cậy](#độ-tin-cậy-chấm-điểm--người-chấm-thứ-hai-mù). Kết quả dựa trên phạm vi đoạn trích C++, lỗi mục tiêu của dataset và phản hồi đã lưu. Kết quả đối chứng của GPT-OSS chỉ bao phủ hai ca đầy đủ. Ở một số mẫu minh họa, model có thể giải thích đúng cơ chế và chọn một mã CWE tổng quát hơn mã mục tiêu.
+**Giới hạn diễn giải.** Bảng chấm theo đoạn trích C++ và lỗi mục tiêu. Model có thể mô tả đúng cơ chế nhưng chọn mã CWE tổng quát hơn. Mẫu [đo độ tin cậy](#độ-tin-cậy-chấm-điểm--người-chấm-thứ-hai-mù) được rút trước đợt bổ sung 8.192 token.
 
 ## Độ tin cậy chấm điểm — người chấm thứ hai mù
 
-Mọi con số ở các mục trên đến từ một lượt chấm của Codex. Mục này đo mức **đồng thuận giữa người chấm**, theo ý tưởng I22 trong [kế hoạch](../plan.md), để biết kết luận nào đứng vững khi đổi người chấm và kết luận nào không. Kappa đo độ nhất quán giữa hai người chấm, không đo độ đúng tuyệt đối.
+Mục này đo mức **đồng thuận giữa người chấm** trên mẫu rút từ các phản hồi đầy đủ của lượt ban đầu, với GPT-OSS ở mức 2.048 token. Mẫu của nghiên cứu I22 trong [kế hoạch](../plan.md) được chốt trước lượt bổ sung. Kappa đo độ nhất quán giữa hai người chấm.
 
 **Cách làm.** [Giao thức chấm](../docs/GRADING_PROTOCOL.md) được viết và commit trước khi rút mẫu, dùng đúng thang 10 mức của tác giả với bốn ví dụ hiệu chuẩn do chính tác giả chấm. Mẫu phân tầng theo seed cố định: Track A lấy 15 lượt cho mỗi nhãn Codex đã gộp của mỗi model, trải đều O1–O18, tổng 90; Track B lấy toàn bộ phản hồi bị ghi sai cơ chế, 10 phản hồi đúng cơ chế và toàn bộ đối chứng có phản hồi đầy đủ của mỗi model, tổng 46. Hai phiên chấm độc lập (B và C) cùng cấu hình, trên một model không phải Codex và không phải hai model đang được đánh giá, chỉ được đọc giao thức và gói chấm; gói không chứa nhãn Codex. Toàn bộ 282 transcript được kiểm tra tự động: 1 phiên đọc `HANDOFF.md` và `plan.md` nên bị loại và chấm lại; 4 phiên trả nội dung giữ chỗ, 4 phiên lỗi định dạng và 1 phiên từ chối cũng được chấm lại. [Mẫu và nhãn](second_grader/) · [Audit mù](second_grader/blinding_audit.json) · [Script thống kê](../second_grader_kappa.py)
 
@@ -194,7 +198,7 @@ Về O15 và O17, mẫu chỉ có 3–4 lượt mỗi nhóm mỗi model. B ghi I
 | Phân loại đối chứng · Codex–B | 9 | 0,68 | [0,30; 1,00] | 77,8% | substantial |
 | Phân loại đối chứng · B–C | 9 | 0,84 | [0,51; 1,00] | 88,9% | almost perfect |
 
-Ba chỉ số chính của bộ CWE **không phụ thuộc người chấm**: đúng mã CWE và verdict trùng 100%, đúng cơ chế lệch đúng một lượt (`O18/S01` của Gemini: Codex và C ghi đúng, B ghi sai vì cho rằng phản hồi nêu sai khoảng kích thước kích hoạt). Các con số 91,8% / 36,7% và 88,0% / 24,0% ở mục trên vì vậy đứng vững trước người chấm thứ hai.
+Trong mẫu Track B, hai người chấm trùng tuyệt đối ở mã CWE và verdict. Nhãn đúng cơ chế lệch một lượt (`O18/S01` của Gemini): Codex và C ghi đúng, B ghi sai vì cho rằng phản hồi nêu sai khoảng kích thước kích hoạt. Mức đồng thuận này mô tả mẫu Track B của lượt ban đầu.
 
 Phân loại đối chứng lệch 2/9 lượt, và cả hai đều có thông tin:
 
@@ -209,29 +213,29 @@ Người chấm thứ hai là một phiên LLM, không phải người. Kappa B�
 
 ### 1. Chạy lại thí nghiệm của bài báo
 
-**Điểm mạnh của LLM là lần theo logic thực thi để giải thích chương trình.** Model có thể dùng điều kiện rẽ nhánh, cận vòng lặp và thao tác in để hiểu mã thực sự làm gì, kể cả khi comment dẫn người đọc theo hướng khác. Khi so sánh hai đoạn mã, lời giải thích còn có thể chỉ ra đầu vào cần kiểm tra và nhánh tạo sự khác biệt. Trên 312 lượt Q3 có cùng prompt và phản hồi đầy đủ ở cả hai model, Gemini mô tả đúng hành vi ở **265 lượt**, còn GPT-OSS đúng ở **275 lượt**. [Bảng chấm Gemini](gemini_grading.xlsx) · [Minh chứng về so sánh hành vi](gpt_oss_grading.json#L4796)
+**Điểm mạnh của LLM là lần theo logic thực thi để giải thích chương trình.** Model có thể dùng điều kiện rẽ nhánh, cận vòng lặp và thao tác in để hiểu mã thực sự làm gì, kể cả khi comment dẫn người đọc theo hướng khác. Khi so sánh hai đoạn mã, lời giải thích còn có thể chỉ ra đầu vào cần kiểm tra và nhánh tạo sự khác biệt. Trên 337 lượt Q3 có cùng prompt và phản hồi đầy đủ ở cả hai model, Gemini mô tả đúng hành vi ở **275 lượt**, còn GPT-OSS đúng ở **284 lượt**.
 
-**Điểm yếu xuất hiện khi cần tái tạo đầu ra chính xác.** Với các đoạn mã dựng chuỗi qua nhiều lượt lặp, model có thể theo được quy tắc nối chuỗi nhưng đếm sai số lần một đoạn xuất hiện. Một sai lệch nhỏ ở stdout đã đủ ảnh hưởng đến kết luận về chức năng trong Q2 hoặc mô tả hành vi trong Q3. Giới hạn đầu ra cũng làm mất câu trả lời ở một số lượt có nhiều lớp làm rối. Hai nhóm kết hợp nhiều kỹ thuật chiếm **52/101 lượt bị cắt** của GPT-OSS trong cấu hình đã dùng. Phân bố này mô tả nơi kết quả bị thiếu. Các nhóm có thành phần chương trình khác nhau, nên không thể quy mức cắt riêng cho một kỹ thuật. [Minh chứng về sai đầu ra](gpt_oss_grading.json#L7425) · [Phân bố lượt bị cắt](gpt_oss_evaluation.md)
+**Điểm yếu xuất hiện khi cần tái tạo đầu ra chính xác.** Với các đoạn mã dựng chuỗi qua nhiều lượt lặp, model có thể theo được quy tắc nối chuỗi nhưng đếm sai số lần một đoạn xuất hiện. Một sai lệch ở stdout ảnh hưởng đến kết luận về chức năng trong Q2 hoặc mô tả hành vi trong Q3. Ví dụ, ở `B7/O6/Q2`, GPT-OSS giải thích đúng bảy lần nối `There` nhưng viết tám lần trong chuỗi minh họa. Cả ba lượt GPT-OSS còn bị cắt thuộc cặp `B7/O16`. Ở Q1 của cặp này, model sinh một chuỗi lặp cho tới giới hạn đầu ra.
 
-**Ưu và nhược điểm của thiết kế.** Ba câu hỏi tách mục đích, chức năng và mô tả hành vi, giúp xác định model vấp ở khâu nào. Prompt lưu theo ID cho phép truy lại từng kết luận và ghép 939 lượt để so sánh cùng đầu vào. Q3 chỉ đưa mã biến thể, nên bộ số liệu này không đo trực tiếp mức thay đổi của model giữa bản gốc và bản làm rối trên nhiệm vụ Q3. Việc loại lượt bị cắt trong so sánh ghép cặp làm kết quả nghiêng về các lượt trả lời đầy đủ. Khác biệt về cấu hình API và cách chấm một lượt cũng giới hạn kết luận về năng lực tương đối của hai model. [Giao thức và cách chấm](../docs/REPRODUCTION.md)
+**Ưu và nhược điểm của thiết kế.** Ba câu hỏi tách mục đích, chức năng và mô tả hành vi, giúp xác định model vấp ở khâu nào. Prompt lưu theo ID cho phép truy lại từng kết luận và ghép 1.037 lượt để so sánh cùng đầu vào. Q3 chỉ đưa mã biến thể, nên phép đo Q3 có phạm vi là hành vi của biến thể. Mẫu số của so sánh ghép cặp gồm những lượt cả hai model trả lời đầy đủ. Khác biệt về cấu hình API và cách chấm một lượt cũng giới hạn kết luận về năng lực tương đối của hai model. [Giao thức và cách chấm](../docs/REPRODUCTION.md)
 
 **Giá trị thực tế.** Có thể dùng LLM để phác thảo chương trình đang làm gì, đề xuất trường hợp biên cần kiểm tra và thu hẹp phần code cần đọc kỹ. Người rà soát vẫn cần kiểm tra các đầu ra cụ thể và điều kiện biên trước khi kết luận hai phiên bản hoạt động giống nhau.
 
 ### 2. Bộ dữ liệu mở rộng CWE
 
-**Điểm mạnh của LLM là tìm nguyên nhân khiến đoạn mã xử lý sai.** Model có thể lần theo thứ tự giữa phép tính và bước kiểm tra, hoặc đối chiếu chỉ số truy cập với kích thước vùng lưu trữ. Lời giải thích giúp người review biết điều kiện nào cần đọc lại và vì sao. Trên cùng 75 mẫu có phản hồi đầy đủ, Gemini chỉ đúng cơ chế ở **73 mẫu** và GPT-OSS ở **66 mẫu**. [Kết quả chấm cơ chế](#chấm-98-mẫu-có-điểm-yếu-mục-tiêu)
+**Điểm mạnh của LLM là tìm nguyên nhân khiến đoạn mã xử lý sai.** Model có thể lần theo thứ tự giữa phép tính và bước kiểm tra, hoặc đối chiếu chỉ số truy cập với kích thước vùng lưu trữ. Lời giải thích giúp người review biết điều kiện nào cần đọc lại và vì sao. Trên cùng 97 mẫu có phản hồi đầy đủ, Gemini chỉ đúng cơ chế ở **89 mẫu** và GPT-OSS ở **76 mẫu**. [Kết quả chấm cơ chế](#chấm-98-mẫu-có-điểm-yếu-mục-tiêu)
 
 **Điểm yếu xuất hiện ở ba tình huống cụ thể.**
 
 1. **Chi tiết gây nhiễu che lấp nguyên nhân.** Khi vòng lặp có thêm phép tính rườm rà, model có thể quy lỗi cho bộ đếm dù lỗi thật nằm ở cận kết thúc. Với code định dạng dùng các thao tác chuỗi có kiểm tra biên, GPT-OSS tập trung vào an toàn bộ nhớ và bỏ qua việc đầu vào được diễn giải như mẫu định dạng ở các phản hồi đã chấm.
-2. **Nhiều mã CWE mô tả các khía cạnh gần nhau.** Model có thể chỉ đúng thao tác truy cập vượt biên nhưng gán mã kiểm tra chỉ số tổng quát thay vì mã heap-based buffer overflow mục tiêu. Trên cùng 75 mẫu, Gemini nêu đúng CWE **29 lần** và GPT-OSS **18 lần**.
+2. **Nhiều mã CWE mô tả các khía cạnh gần nhau.** Model có thể chỉ đúng thao tác truy cập vượt biên rồi gán mã kiểm tra chỉ số tổng quát hơn mã heap-based buffer overflow mục tiêu. Trên cùng 97 mẫu, Gemini nêu đúng CWE **35 lần** và GPT-OSS **19 lần**.
 3. **Điều kiện bảo vệ đã có trong mã.** Model có thể thấy một phép cộng và vẫn kết luận tràn số vì suy đoán bước kiểm tra giới hạn sẽ bị bỏ qua. Ca đối chứng này cho thấy vì sao cần lần theo cả đường dẫn đến phép cộng trước khi giữ cảnh báo. [Kết quả theo CWE và bản đối chứng](#bộ-dữ-liệu-mở-rộng-cwe)
 
-**Ưu và nhược điểm của thiết kế.** Cùng prompt, ghép bản gốc–biến thể và thêm bản đã sửa giúp tách ba vấn đề mà một tỷ lệ tổng hợp dễ che lấp. Đó là bỏ sót cơ chế, gọi sai mã và cảnh báo thiếu căn cứ. Dù có 105 tệp, bộ dữ liệu chỉ có 7 chương trình gốc và mỗi CWE ứng với một chương trình. Vì thế, sự khác biệt giữa các hàng có thể đến từ thiết kế mẫu cụ thể, và không thể suy ra tỷ lệ chính xác cho toàn bộ CWE đó. Các mẫu minh họa có cơ chế bảo vệ khác với code production. Bộ 7 bản sửa chỉ kiểm tra các điều kiện cụ thể đã chỉnh. GPT-OSS còn có 5/7 đối chứng bị cắt; lượt chấm độc lập thứ hai trên mẫu xác nhận các chỉ số cơ chế và mã CWE. [Thiết kế dataset](../dataset_extension/README.md)
+**Ưu và nhược điểm của thiết kế.** Cùng prompt, ghép bản gốc–biến thể và thêm bản đã sửa giúp phân biệt bỏ sót cơ chế, gọi sai mã và cảnh báo thiếu căn cứ. Dù có 105 tệp, bộ dữ liệu chỉ có 7 chương trình gốc và mỗi CWE ứng với một chương trình. Kết quả phụ thuộc vào thiết kế mẫu cụ thể. Các trường hợp mô phỏng dùng cơ chế kiểm tra có chủ đích và bảy đối chứng chỉ bao phủ những điều kiện đã sửa trong các đoạn mã đó. [Thiết kế dataset](../dataset_extension/README.md)
 
 **Giá trị thực tế.** Có thể dùng LLM để tạo danh sách điểm nghi vấn và lời giải thích ban đầu cho người review. Mỗi cảnh báo cần được đối chiếu với nhánh thực thi, điều kiện bảo vệ và mã CWE phù hợp trước khi đưa vào báo cáo bảo mật.
 
 ## Nguồn đối chiếu tại máy chạy
 
-- Thí nghiệm gốc đối chiếu `runtime/windows/{chatgpt,palm}/full.json`, `results/gpt_oss_grading.json` và `results/gemini_grading.xlsx`. Mỗi nhánh có đúng 1.053 ID và danh sách ID khớp hai bảng chấm.
-- Bộ mở rộng đối chiếu `runtime/dataset_extension/{gemini,groq}/run.json`. Mỗi checkpoint có đủ 105 ID và danh sách theo thứ tự khớp giữa hai model. Mốc hoàn tất lượt mở rộng là ngày 07/12/2026.
+- Lượt ban đầu đối chiếu từ `runtime/windows/{chatgpt,palm}/full.json`, `results/gpt_oss_grading.json`, `results/gemini_grading.xlsx` và `results/cwe_grading.csv`.
+- Kết quả 8.192 token đối chiếu từ `runtime/windows/chatgpt/truncated-8192.json`, `runtime/dataset_extension/groq-positive-8192/run.json` và `runtime/dataset_extension/groq-patched-8192/run.json`. Bảng tổng hợp cục bộ `runtime/final-evaluation-8192.json` ghi nhãn từng phản hồi mới cùng hash của nội dung trả lời.

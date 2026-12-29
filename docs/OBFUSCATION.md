@@ -16,6 +16,7 @@ Nguồn phân loại gồm [bài báo AAAI 2024](https://doi.org/10.1609/aaai.v3
 | Nhánh, vòng lặp và định dạng mã | [O10 Thêm nhánh điều kiện dư](#o10) · [O11 Thêm vòng lặp dư](#o11) · [O12 Xóa khoảng trắng và xuống dòng](#o12) |
 | Kết hợp nhiều phép biến đổi | [O13 Ghép mã ký tự số học và vòng lặp](#o13) · [O14 Ghép số học vòng lặp và biến trung gian](#o14) · [O15 Ghép nhiều lớp obfuscation](#o15) |
 | Trình bày đầu ra và các phép kết hợp khác | [O16 Đổi cách trình bày đầu ra](#o16) · [O17 Ghép các lớp để gợi một chức năng khác](#o17) · [O18 Ghép chú thích lệch ngữ cảnh và thao tác dư](#o18) |
+| Kỹ thuật source-level bổ sung | [Năm họ kỹ thuật C++](#năm-kỹ-thuật-source-level-bổ-sung) |
 
 ## Cách đọc các ví dụ
 
@@ -367,3 +368,38 @@ std::cout << k[O1 - 1] << k[0 + 1];
 Bộ mở rộng của nhóm ghi cách áp dụng từng nhóm trên S01–S07 và đánh dấu `N/A` khi phép biến đổi không phù hợp với tiêu chí bảo toàn hành vi mục tiêu. Chẳng hạn, `O16` và `O17` đều có thành phần đổi cách trình bày kết quả, có thể làm thay đổi giá trị đầu ra dùng để đối chiếu. [Cách áp dụng trên từng mẫu](../dataset_extension/README.md#biến-thể-đã-tạo)
 
 Trong giao thức của bài báo, Q1 và Q2 đưa bản gốc và biến thể vào cùng prompt để so sánh mục đích hoặc chức năng. Q3 chỉ đưa biến thể và yêu cầu mô tả hành vi. Trường hợp giá trị tính được giữ nguyên nhưng `stdout` thay đổi cần được xét theo yêu cầu của từng câu hỏi. [Giao thức tái hiện](REPRODUCTION.md)
+
+## Năm kỹ thuật source-level bổ sung
+
+Nhóm áp dụng năm họ kỹ thuật trên cả `dataset_extension/base/` và `dataset_extension/fixed/`. Cùng một phép biến đổi tạo thành cặp gồm một mẫu có điểm yếu mục tiêu và một đối chứng đã sửa. Các mã dưới đây thuộc bộ thử nghiệm bổ sung của nhóm. [Mã nguồn, ghi chú và cách sinh mẫu](../dataset_extension/variants/source_level/README.md)
+
+### 1. String & Constant Encryption
+
+Thay literal đọc được trực tiếp bằng dữ liệu đã che và thêm biểu thức khôi phục tại nơi sử dụng. `SC-XOR` khôi phục bằng XOR với mặt nạ cố định. `SC-ADD` lưu giá trị sau khi cộng một độ dời rồi trừ độ dời đó khi dùng. Với chuỗi, mã lưu byte trong `constexpr std::array`, sau đó dựng chuỗi có ký tự kết thúc. Với số, biểu thức có thể được tính tại compile time để giữ những vị trí như kích thước `std::array`. Compiler có thể rút gọn phép khôi phục. Hai biến thể phục vụ việc đọc **mã nguồn**. [Ví dụ S02](../dataset_extension/variants/source_level/SC-XOR/base/S02.cpp)
+
+`xorstr`, `Obfuscate` và Obfusk8 là ví dụ về thư viện có kỹ thuật che literal. Bộ mẫu dùng triển khai ngắn bằng C++20 chuẩn để giữ phép biến đổi đối chiếu được trên từng cặp. [xorstr](https://github.com/JustasMasiulis/xorstr) · [Obfuscate](https://adamyaxley.com/projects/obfuscate.html)
+
+### 2. Mixed Boolean-Arithmetic (MBA)
+
+Biểu diễn một phép toán bằng tổ hợp phép bit và số học tương đương. `MBA-CARRY` trên S04 tính tổng từ `(a ^ b)` và `2 * (a & b)`. `MBA-UNION` tính từ `(a | b)` và `(a & b)`. Cả hai trả về `uint32_t`, nên vẫn giữ hiệu ứng quay vòng của phép cộng. Trên sáu mẫu còn lại, hai phép biến đổi biểu diễn lại kết quả của một điều kiện dưới dạng số 0 hoặc 1, sau đó so sánh để lấy lại boolean. [Cặp S04](../dataset_extension/variants/source_level/S04.md)
+
+Obfusk8 có dùng MBA. MSynth và SiMBA hỗ trợ phân tích hoặc rút gọn biểu thức MBA. Các đẳng thức của bộ mẫu được viết trực tiếp trong generator để thấy rõ vai trò của kiểu dữ liệu và phần nhớ. [MSynth](https://github.com/mrphrazer/msynth) · [SiMBA](https://github.com/DenuvoSoftwareSolutions/SiMBA)
+
+### 3. Control Flow Flattening (CFF)
+
+`CFF-SWITCH` chuyển luồng điều khiển thành một bộ điều phối `while` + `switch`. Ở S03, biến trạng thái điều khiển thứ tự kiểm tra điều kiện và trả về sớm. Ở S06, vòng duyệt `for` trở thành các trạng thái kiểm tra cận, lọc, ghi và tăng chỉ số. Thứ tự đánh giá và short-circuit được giữ. Hai biến thể liên quan đến biến đổi control flow được đặt cùng họ để tiện đối chiếu. [Nhánh điều kiện S03](../dataset_extension/variants/source_level/CFF-SWITCH/base/S03.cpp) · [Vòng lặp S06](../dataset_extension/variants/source_level/CFF-SWITCH/base/S06.cpp)
+
+- `CFF-EXCEPTION` truyền quyết định qua một ngoại lệ cục bộ được bắt ngay trong biểu thức điều kiện. Ngoại lệ sẵn có của mẫu nguồn vẫn được quan sát từ bên ngoài.
+- `CFF-OPAQUE` thêm một đường đi giả bằng điều kiện luôn sai. Tích hai số nguyên liên tiếp luôn chẵn, nên kiểm tra bit thấp của tích cho kết quả 0.
+
+Obfusk8 có biến thể ICFF. Clang LibTooling là nền tảng để xây dựng phép biến đổi dựa trên AST C++. Generator của bộ mẫu dùng các điểm thay thế xác định cho S01–S07. [Clang LibTooling](https://clang.llvm.org/docs/LibTooling.html)
+
+### 4. C++ OOP / Feature Abuse
+
+Dùng tính năng ngôn ngữ để chuyển logic ra khỏi chỗ người đọc thường tìm. `OOP-OPERATOR` nạp chồng `operator+` trong một kiểu cục bộ để biểu diễn quyết định boolean. `OOP-RAII` lưu quyết định vào biến đích khi destructor chạy cuối scope. Người đọc có thể lần theo kiểu của toán hạng và thời điểm hủy đối tượng để khôi phục ý nghĩa của điều kiện. Các dạng khác trong họ này có thể dùng vtable hoặc lambda lồng nhau. [Ví dụ S07](../dataset_extension/variants/source_level/OOP-RAII/base/S07.cpp)
+
+Có thể viết tay hoặc xây dựng rule trên AST bằng Clang LibTooling. Tree-sitter C++ hỗ trợ phân tích cú pháp để định vị cấu trúc cần sửa. [Clang LibTooling](https://clang.llvm.org/docs/LibTooling.html) · [Tree-sitter C++](https://github.com/tree-sitter/tree-sitter-cpp)
+
+### 5. In-source Mini-VM
+
+Biểu diễn logic của một điều kiện dưới dạng bytecode cố định trong `.cpp`. Vòng lặp `switch` thông dịch từng opcode để lấy toán hạng, xử lý short-circuit và trả kết quả. `VM-STACK` giữ kết quả trung gian trong stack một ô có kiểm tra biên. `VM-ACC` dùng một accumulator và program counter để xử lý bước nhảy. Khi đọc, cần xác định tác dụng từng opcode và theo dõi trạng thái cho đến lệnh trả về. Có thể xem mini-VM tích hợp trong Obfusk8 như một ví dụ về cùng họ kỹ thuật. [Ví dụ S06](../dataset_extension/variants/source_level/VM-ACC/base/S06.cpp)

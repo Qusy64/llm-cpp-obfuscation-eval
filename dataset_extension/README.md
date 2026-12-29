@@ -26,6 +26,10 @@ Các mẫu S01–S03 và S06–S07 mô phỏng cơ chế lỗi bằng thao tác 
 
 Tổng cộng có **105 mẫu**, gồm 7 mẫu gốc, 91 biến thể hợp lệ và 7 [bản đối chứng đã sửa](fixed/). Có **35 cặp N/A** trong ma trận 7 × 18. Bảy bản đối chứng qua kiểm tra cú pháp MSVC C++20 và kiểm tra trực tiếp với ca tái hiện điểm yếu mục tiêu.
 
+## Bộ source-level bổ sung
+
+Thư mục [`variants/source_level/`](variants/source_level/README.md) có **154 biến thể mới**, ghép thành 77 cặp theo ID mẫu và phép biến đổi. Mỗi cặp dùng cùng phép biến đổi trên `base/` và `fixed/`. Bộ 105 mẫu ở trên là đầu vào của kết quả đã công bố. [Năm kỹ thuật bổ sung](../docs/OBFUSCATION.md#năm-kỹ-thuật-source-level-bổ-sung)
+
 ## Chạy trên Windows
 
 - Từ thư mục `Project`, chạy `python -X utf8 -B dataset_extension/run_gemini.py` cho Gemini 3.1 Flash-Lite hoặc `python -X utf8 -B dataset_extension/run_gemini.py --provider groq` cho GPT-OSS 20B. Thêm `--verify` để kiểm tra ngoại tuyến. Runner đọc `GEMINI_API_KEY` hoặc `GROQ_API_KEY` từ biến môi trường tương ứng, hoặc nhận key qua lời nhắc ẩn.

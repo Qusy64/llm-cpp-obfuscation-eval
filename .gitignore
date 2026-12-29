@@ -12,6 +12,8 @@ upstream/
 # Local source evidence, grading files and working notes
 /results/*
 !/results/final.md
+!/results/source_level.md
+!/results/source_level_grading.csv
 /HANDOFF.md
 /REPORT.md
 /Evaluation of Large Language Models on Code Obfuscation.pdf

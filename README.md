@@ -9,6 +9,7 @@
 - [Trình chạy Windows](windows_reproduction.py) dùng loader gốc và workbook để kiểm tra ngoại tuyến, chạy pilot hoặc chạy đầy đủ hai nhánh. [Thiết lập dữ liệu và lệnh chạy](docs/REPRODUCTION.md#chạy-trên-windows)
 - [Dataset mở rộng CWE](dataset_extension/README.md) có 7 chương trình gốc, 91 biến thể và 7 bản đối chứng đã sửa.
 - [Giao thức chấm](docs/GRADING_PROTOCOL.md) dùng thang 10 mức của tác giả; [kế hoạch tối ưu](plan.md) ghi 24 ý tưởng đã qua phản biện và lộ trình bốn giai đoạn.
+- [Khảo sát nguồn dataset](docs/DATASETS.md) đánh giá 132 nguồn C/C++ và C/C++ bị obfuscate theo provenance, mức chi tiết và giấy phép, kèm các khiếm khuyết đã được công bố.
 
 ## Kết quả
 
